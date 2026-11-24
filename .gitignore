@@ -1,0 +1,30 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+# Local environments, caches, generated output
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+node_modules/
+dist/
+.vscode/
+logs/
+data/
+# Local downloaded models and unrelated installers
+modeltools/bge-m3/
+modeltools/bge-reranker-v2-m3/
+无关文件/
+# Local experiment data and machine-specific troubleshooting
+阶段一实验/
+部署问题.txt

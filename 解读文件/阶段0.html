@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentForge 阶段 0 工程说明</title>
+  <style>
+    :root { color-scheme: light; font-family: "Microsoft YaHei", system-ui, sans-serif; color: #1c2940; background: #f3f6fb; }
+    body { margin: 0; line-height: 1.75; }
+    header { background: #172b4d; color: white; padding: 44px 24px; }
+    header > div, main { max-width: 1000px; margin: auto; }
+    h1 { margin: 0 0 8px; } header p { margin: 0; color: #c9d8ed; }
+    main { padding: 24px; }
+    section { background: white; padding: 24px 30px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 3px 15px #2035520b; }
+    h2 { color: #164d91; margin-top: 0; } h3 { margin-bottom: 6px; }
+    code { font-family: Consolas, monospace; background: #eef3fa; padding: 2px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+    pre { background: #14233b; color: #e7effb; padding: 16px; overflow-x: auto; border-radius: 6px; line-height: 1.6; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid #e4eaf2; } th { color: #31567f; }
+    .note { border-left: 4px solid #e2a335; padding: 10px 16px; background: #fff9e9; }
+    a { color: #2264b2; } @media (max-width: 600px) { main { padding: 12px; } section { padding: 18px; } }
+  </style>
+</head>
+<body>
+<header><div><h1>AgentForge 阶段 0 工程说明</h1><p>从启动前后端，到一次提问经过哪些文件和组件</p></div></header>
+<main>
+<section>
+<h2>1. 当前完成了什么</h2>
+<p>当前工程提供 Vue 会话页面、FastAPI 后端、DeepSeek 兼容接口的模型客户端、基础日志和 Mock 测试。下文以当前代码为准；项目中已创建的其他空目录用于后续扩展。</p>
+<div class="note">浏览器通过 SSE 流式接口逐段显示回答。当前没有 Agent 工具调用、RAG 或数据库持久化。</div>
+</section>
+<section>
+<h2>2. 启动前后端</h2>
+<p>准备 Python 3.10+、Node.js 和 npm。在项目根目录的 PowerShell 中执行：</p>
+<pre><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+Copy-Item .env.example .env</code></pre>
+<p>编辑根目录 <code>.env</code>，将 <code>LLM_API_KEY</code> 设置为自己的 DeepSeek API 密钥。默认地址为 <code>https://api.deepseek.com</code>，模型名为 <code>deepseek-flash</code>；已有的环境变量或 <code>.env</code> 值会影响实际配置。不要把密钥提交到版本库。</p>
+<p>在根目录启动后端：</p>
+<pre><code>python -m uvicorn backend.api.main:app --reload</code></pre>
+<p>另开一个终端，在项目根目录执行：</p>
+<pre><code>cd frontend
+npm install
+npm run dev</code></pre>
+<p>打开 Vite 终端显示的本地地址。后端默认运行在 <code>http://127.0.0.1:8000</code>；可访问 <code>/api/health</code> 检查进程状态，<code>/docs</code> 查看 FastAPI 接口文档。健康检查只说明后端进程正常，不代表密钥或模型服务可用。</p>
+<p>在根目录运行 <code>python -m pytest -q</code> 可执行测试；前端目录运行 <code>npm run build</code> 可进行类型检查和构建。</p>
+</section>
+<section>
+<h2>3. 文件和组件职责</h2>
+<table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>frontend/index.html</code></td><td>浏览器入口，提供 Vue 挂载节点并加载 <code>src/main.ts</code>。</td></tr>
+<tr><td><code>frontend/src/main.ts</code></td><td>创建 Vue 应用，将 <code>App.vue</code> 挂载到页面。</td></tr>
+<tr><td><code>frontend/src/App.vue</code></td><td>展示模型选择、消息和输入框；加载模型列表，发送对话请求，显示回答或错误。会话保存在页面内存中，刷新后消失。</td></tr>
+<tr><td><code>frontend/vite.config.ts</code></td><td>配置 Vue 插件和开发代理，将以 <code>/api</code> 开头的请求转发给本地后端。</td></tr>
+<tr><td><code>frontend/package.json</code>、<code>frontend/tsconfig.json</code></td><td>分别定义前端依赖与开发、构建命令，以及 TypeScript 编译配置。</td></tr>
+<tr><td><code>backend/api/main.py</code></td><td>创建 FastAPI 应用；定义健康、模型列表和聊天路由；用 Pydantic 校验消息及参数；管理模型客户端的启动和关闭。</td></tr>
+<tr><td><code>backend/config.py</code></td><td>用 Pydantic Settings 读取默认值、环境变量和 <code>.env</code>，并缓存配置。</td></tr>
+<tr><td><code>backend/core/llm/client.py</code></td><td>封装 <code>LLMClient</code>，复用 HTTP 连接，控制并发与超时，调用模型服务、重试部分临时错误、解析回复和记录日志；也提供独立流式方法。</td></tr>
+<tr><td><code>.env.example</code>、<code>.env</code></td><td>前者是配置模板；后者由使用者自行创建并填写密钥。<code>.env</code> 已列入忽略文件。</td></tr>
+<tr><td><code>pyproject.toml</code></td><td>声明 Python 依赖、开发依赖、打包和 pytest 配置。</td></tr>
+<tr><td><code>tests/test_llm.py</code></td><td>通过 HTTP Mock 验证模型调用、错误、重试、连接关闭及流式响应，不需要真实模型密钥。</td></tr>
+<tr><td><code>.gitignore</code></td><td>忽略本地密钥、虚拟环境、缓存和前端构建产物等。</td></tr>
+<tr><td><code>README.md</code>、<code>0阶段.md</code></td><td>分别记录目录结构，以及阶段 0 的启动说明与学习知识点对应位置。</td></tr>
+</tbody></table>
+<p><code>agentforge.egg-info</code> 是安装 Python 包时生成的元数据，不是业务源码。</p>
+</section>
+<section>
+<h2>4. 启动时发生什么</h2>
+<ol>
+<li><strong>Uvicorn 加载后端：</strong>导入 <code>backend.api.main:app</code>。FastAPI 的 lifespan 启动逻辑调用 <code>get_settings()</code>，创建一个 <code>LLMClient</code> 并放入 <code>app.state.llm</code>。客户端创建可复用的 <code>httpx.AsyncClient</code> 和并发信号量。</li>
+<li><strong>Vite 启动前端：</strong>读取 <code>vite.config.ts</code>，提供前端页面并建立开发代理。浏览器加载 <code>index.html</code>，再经 <code>main.ts</code> 挂载 <code>App.vue</code>。</li>
+<li><strong>页面加载模型：</strong><code>App.vue</code> 的 <code>onMounted</code> 请求 <code>GET /api/models</code>。Vite 转发给 FastAPI，后端从配置返回当前模型名，前端设置默认选择。</li>
+<li><strong>后端关闭：</strong>lifespan 调用 <code>LLMClient.aclose()</code>，关闭底层 HTTP 客户端和连接池。</li>
+</ol>
+</section>
+<section>
+<h2>5. 一次提问如何流转</h2>
+<pre><code>浏览器输入问题
+  → App.vue：send() 组织消息和模型名
+  → Vite：/api/chat 开发代理
+  → main.py：POST /api/chat/stream + Pydantic 校验
+  → LLMClient.stream_chat() → _send() → _request()
+  → httpx → DeepSeek /chat/completions
+  → 解析 SSE 文本 → FastAPI SSE
+  → App.vue 更新消息列表并显示</code></pre>
+<ol>
+<li>用户输入问题并点击发送。<code>App.vue</code> 去除首尾空白，把用户消息放入当前消息列表，发送包含历史消息及选中模型的 JSON。</li>
+<li><code>vite.config.ts</code> 将请求转给后端。<code>main.py</code> 中的 <code>ChatRequest</code> 和 <code>Message</code> 校验字段；未传推理参数时使用后端默认值。校验失败由 FastAPI 返回错误。</li>
+<li>后端生成请求 ID，从应用状态取出共享客户端，调用 <code>chat()</code>。客户端通过信号量限制并发，<code>_request()</code> 组装地址、认证头和消息；密钥只由后端发送给模型服务。</li>
+<li><code>_send()</code> 使用复用的 HTTP 客户端发起请求。超时、网络错误和 429、502、503、504 可重试，最多请求三次；其他错误或重试耗尽后抛出异常。</li>
+<li>收到流式响应后，<code>stream_chat()</code> 解析 SSE 数据并逐段提取文本。客户端日志记录请求 ID 和延迟；异常会记录堆栈。</li>
+<li>路由逐段返回文本，完成或失败时发送对应事件及请求 ID。前端逐段更新助手消息；失败时显示错误，无输出时恢复输入，已有的部分回答会保留。</li>
+</ol>
+<p>这里的“工具”主要指 Vue、Vite、FastAPI、Pydantic 和 HTTPX 等工程组件；当前请求不会调用 Agent 的外部工具。</p>
+</section>
+<section><h2>6. 流式能力的位置</h2><p><code>LLMClient.stream_chat()</code> 可以解析模型服务的 SSE 数据并逐段产出文本。它在流开始后不会自动重试，以免重复输出。当前页面通过 <code>/api/chat/stream</code> 消费流式输出；原有 <code>/api/chat</code> 仍提供普通完整响应。</p></section>
+</main>
+</body>
+</html>
+
