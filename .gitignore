@@ -28,3 +28,7 @@ modeltools/bge-reranker-v2-m3/
 # Local experiment data and machine-specific troubleshooting
 阶段一实验/
 部署问题.txt
+
+# Local learning and validation materials
+tests/
+解读文件/
