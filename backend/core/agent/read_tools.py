@@ -4,6 +4,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from backend.core.agent.runtime import Tool, ToolRegistry
 from backend.core.rag import projects
 from backend.core.rag.index import search
+from backend.core.rag.semantic import ModelUnavailable
+from typing import Literal
 
 
 class StrictArgs(BaseModel):
@@ -25,8 +27,18 @@ class KnowledgeArgs(StrictArgs):
     query: str = Field(min_length=1, max_length=1000)
     top_k: int = Field(default=5, ge=1, le=20)
 
+class RetrievalPolicy(BaseModel):
+    """Caller-controlled cost limits; the model cannot change the mode."""
+    mode: Literal["bm25", "vector", "hybrid"] = "bm25"
+    top_k: int = Field(default=5, ge=1, le=20)
+    rerank: bool = False
+    allow_fallback: bool = True
+    path: str = Field(default="", max_length=1024)
+    language: Literal["", "python", "markdown", "api"] = ""
 
-def read_only_registry(project_id: str) -> ToolRegistry:
+
+def read_only_registry(project_id: str, policy: RetrievalPolicy | None = None) -> ToolRegistry:
+    policy = policy or RetrievalPolicy()
     root = projects.get_project_root(project_id)
     if not root:
         raise ValueError("项目不存在")
@@ -70,8 +82,35 @@ def read_only_registry(project_id: str) -> ToolRegistry:
 
     async def knowledge(args):
         index = await asyncio.to_thread(projects.get_index, project_id)
-        sources = await asyncio.to_thread(search, index, args.query, args.top_k, '', '', 'bm25', False)
-        return {"sources": sources, "note": "索引可能不是当前文件快照，请读取文件核对"}
+        top_k = min(args.top_k, policy.top_k)
+        mode, rerank = policy.mode, policy.rerank
+        reasons = []
+        try:
+            sources = await asyncio.to_thread(search, index, args.query, top_k, policy.path, policy.language, mode, rerank)
+        except ModelUnavailable:
+            if not policy.allow_fallback:
+                raise
+            # Retry without rerank first: an embedding failure still fails here.
+            if rerank:
+                try:
+                    sources = await asyncio.to_thread(search, index, args.query, top_k, policy.path, policy.language, mode, False)
+                    rerank = False
+                    reasons.append("重排模型不可用，已关闭重排")
+                except ModelUnavailable:
+                    mode, rerank = 'bm25', False
+                    reasons.append("向量模型或索引不可用，已切换 BM25 并关闭重排")
+                    sources = await asyncio.to_thread(search, index, args.query, top_k, policy.path, policy.language, mode, rerank)
+            else:
+                mode = 'bm25'
+                reasons.append("向量模型或索引不可用，已切换 BM25")
+                sources = await asyncio.to_thread(search, index, args.query, top_k, policy.path, policy.language, mode, False)
+        # Stored vectors are implementation data, not useful context for the LLM.
+        sources = [{key: value for key, value in source.items() if key != "embedding"} for source in sources]
+        return {"sources": sources, "requested_mode": policy.mode, "actual_mode": mode,
+                "requested_rerank": policy.rerank, "actual_rerank": rerank,
+                "top_k": top_k, "candidate_limit": max(top_k * 5, 20),
+                "fallback_reason": "; ".join(reasons) or None,
+                "note": "索引可能不是当前文件快照，请读取文件核对"}
 
     registry.register(Tool('list_files', '列出授权项目文件', ListArgs, list_files))
     registry.register(Tool('read_file', '读取授权项目的文本文件', ReadArgs, read_file))

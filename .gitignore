@@ -14,6 +14,7 @@
 venv/
 __pycache__/
 .pytest_cache/
+.coverage
 *.py[cod]
 *.egg-info/
 node_modules/
@@ -32,3 +33,4 @@ modeltools/bge-reranker-v2-m3/
 # Local learning and validation materials
 tests/
 解读文件/
+docs/interview-notes.md

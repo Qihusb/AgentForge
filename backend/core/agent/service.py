@@ -31,8 +31,8 @@ def get(run_id):
     return state
 
 
-async def start(project_id, task, client, model):
-    registry = await asyncio.to_thread(read_only_registry, project_id)
+async def start(project_id, task, client, model, retrieval=None):
+    registry = await asyncio.to_thread(read_only_registry, project_id, retrieval) if retrieval else await asyncio.to_thread(read_only_registry, project_id)
     run_id = uuid4().hex
     state = {"id": run_id, "project_id": project_id, "status": "running", "events": []}
     runs[run_id] = state
@@ -42,7 +42,8 @@ async def start(project_id, task, client, model):
         await asyncio.to_thread(save, json.loads(json.dumps(state, ensure_ascii=False)))
     async def work():
         try:
-            result = await run_agent(client, model, task, registry, on_event=emit)
+            # A cold local reranker can exceed the generic 15-second runtime default.
+            result = await run_agent(client, model, task, registry, on_event=emit, run_id=run_id, tool_timeout=120)
             state.update({key: value for key, value in result.items() if key != 'messages'})
         except asyncio.CancelledError:
             state['status'] = 'cancelled'

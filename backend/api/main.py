@@ -17,6 +17,7 @@ from backend.core.llm.registry import ModelRegistry
 from backend.core.rag import projects, conversations, semantic
 from backend.core.rag.index import search
 from backend.core.rag.semantic import ModelUnavailable
+from backend.core.agent.read_tools import RetrievalPolicy
 
 logging.basicConfig(level=logging.INFO)
 
@@ -282,13 +283,14 @@ class ReadOnlyAgentRequest(BaseModel):
     project_id: str
     task: str = Field(min_length=1, max_length=10000)
     model: str | None = None
+    retrieval: RetrievalPolicy | None = None
 
 @app.post("/api/agent/read-only/runs")
 async def start_read_only_agent(body: ReadOnlyAgentRequest, request: Request):
     from backend.core.agent import service
     selected, client = resolve_model(request, body.model)
     try:
-        return await service.start(body.project_id, body.task, client, selected.model)
+        return await service.start(body.project_id, body.task, client, selected.model, body.retrieval)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc
 
