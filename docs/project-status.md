@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | LLM Gateway：已实现 | API → [ModelRegistry](../backend/core/llm/registry.py) → [LLMClient](../backend/core/llm/client.py) | 本地模型客户端测试；需兼容协议和真实服务 | 多模型与流式 |
 | Agent Runtime：部分实现 | API → [service.start](../backend/core/agent/service.py) → [run_agent](../backend/core/agent/runtime.py) | 本地模拟测试；无完整规划、无自动恢复 | 有界多轮工具调用 |
-| Tool Calling：已实现基础 | run_agent → [ToolRegistry.invoke](../backend/core/agent/runtime.py) → [read_only_registry](../backend/core/agent/read_tools.py) | 本地模拟测试；线程超时不是隔离 | 校验和终止限制 |
+| Tool Calling：已实现基础 | run_agent → [ToolRegistry.invoke](../backend/core/agent/runtime.py) → [read_only_registry](../backend/core/agent/read_tools.py) | 公开 Mock 测试；线程超时不是隔离，真实模型 Agent 链路待验证 | 校验、降级和终止限制 |
 | Code Understanding：部分实现 | 项目 API/工具 → [chunks_for](../backend/core/rag/index.py)、[read tools](../backend/core/agent/read_tools.py) | 本地分块和路径测试；AST 仅 Python，工具只读 | 定位与结构分块 |
 | RAG / Rerank：已实现 | API → [search](../backend/core/rag/index.py) → [semantic](../backend/core/rag/semantic.py) | 本地索引测试；模型不可用须手动切换 BM25，效果未评测 | 检索机制，勿声称提升 |
 | Context：部分实现 | 前端对话/Agent → [LLMClient](../backend/core/llm/client.py) | 代码检查；无完整 Token 预算与压缩 | 上下文注入 |

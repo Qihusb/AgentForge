@@ -14,13 +14,13 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ## Demo｜运行效果
 
-真实运行截图尚待验证后补充。可尝试提问：定位混合检索函数，说明 BM25、向量检索和 RRF 如何协同工作。
+真实运行截图尚待验证后补充；[演示指南](docs/demo-guide.md)包含隔离数据库、操作步骤和截图清单。可尝试提问：定位混合检索函数，说明 BM25、向量检索和 RRF 如何协同工作。
 
 ## Features｜核心能力
 
 - **仓库索引**：按 Python AST、文档标题和配置键分块，保存路径与行号，通过文件哈希和模型指纹复用结果；当前不索引 Vue、TypeScript 文件。
 - **检索**：BM25、Dense 和 Hybrid；按排名融合、去重及可选 Reranker。向量不可用时需手动选择 BM25 并关闭重排。
-- **只读 Agent**：工具 Schema、参数校验、超时、重复调用和模型轮次限制；知识工具当前固定使用 BM25。
+- **只读 Agent**：工具 Schema、参数校验、超时、重复调用和模型轮次限制；知识工具复用检索模块，支持用户选择检索方式和可选重排，模型只能在用户的 Top-K 上限内请求。模型不可用时标明实际模式和降级原因。
 - **工程基础**：OpenAI Chat Completions 兼容模型配置、流式对话、SQLite 会话与索引持久化、模型调用日志。
 
 ## Architecture｜系统架构
@@ -108,7 +108,18 @@ python -m pytest -q
 cd frontend && npm run build
 ```
 
-内部 20 条查询的 BM25 基线和逐查询结果见[评测说明](docs/evaluation.md)；尚无 Dense、Hybrid 对照指标或 Agent 任务成功率。
+内部固定语料、20 条查询，每组预热后重复两轮：
+
+| 方案 | Hit@1 | Hit@5 | MRR@10 | P50 ms | P95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 0.45 | 0.60 | 0.554 | 13.08 | 82.28 |
+| Dense | 0.90 | 1.00 | 0.929 | 97.29 | 269.70 |
+| Hybrid | 0.60 | 0.90 | 0.732 | 108.22 | 263.06 |
+| Hybrid + Rerank | 0.80 | 1.00 | 0.883 | 3724.77 | 7216.74 |
+
+结果仅适用于本项目小型内部数据集；实验中本地依赖安装与部分重排测量重叠，延迟应在空闲机器上复测。Embedding 和 Reranker 在本机经过真实模型推理；Agent 与检索工具连接经 Mock 测试，尚无真实 LLM 端到端任务成功率。[实验环境、复现命令和案例分析](benchmarks/retrieval/README.md) · [测试说明](docs/evaluation.md) · [运行诊断](docs/runtime-diagnostics.md)
+
+![四组检索质量对比](benchmarks/retrieval/figures/retrieval-quality.svg)
 
 ## Limitations｜当前限制
 

@@ -1,0 +1,2804 @@
+{
+  "metadata": {
+    "corpus_revision": "b4318575fbb19ee2afcbcff2eae6e5cb64c500e3",
+    "code_revision": "e4e2f52414052349c32e71910dd532604f617b79",
+    "dataset_sha256": "673fb24c7f32ffec8b0e9a2fb44a551061afbd696a19f0f1eba657038ea56c8d",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "chunk_budget": 1600,
+    "top_k": 10,
+    "rrf_k": 60,
+    "candidate_limit": 50,
+    "repeats": 2,
+    "chunks": 181,
+    "chunk_build_seconds": 0.0221023999620229,
+    "vector_build_seconds_including_cold_load": 58.189872100017965,
+    "index_json_bytes": 4292730,
+    "embedding_model": "bge-m3",
+    "reranker_model": "bge-reranker-v2-m3",
+    "torch": "2.6.0+cu118",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "index_source_sha256": "cf3fab28861c982330f9f4208270eb1fef2792d8facb7a8c8609f683d08aeaeb",
+    "embedding_device": "cuda",
+    "reranker_device": "cuda",
+    "sentence_transformers": "5.7.0",
+    "measurement_note": "Local package installation overlapped part of rerank measurement; latency can be noisy.",
+    "rag_embedding_model_config_sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
+    "rag_reranker_model_config_sha256": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a"
+  },
+  "method": "dense",
+  "status": "ok",
+  "rows": [
+    {
+      "id": "q01",
+      "type": "identifier",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 76.47820003330708,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 51,
+          "end_line": 78,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 103,
+          "end_line": 110,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 34,
+          "end_line": 48,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 137,
+          "end_line": 160,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 43,
+          "end_line": 72,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 71,
+          "end_line": 74,
+          "score": 0.013333333333333334
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "identifier",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 82.25660002790391,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 99,
+          "end_line": 108,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 128,
+          "end_line": 130,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 146,
+          "end_line": 159,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 82,
+          "end_line": 89,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 111,
+          "end_line": 115,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.013157894736842105
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "identifier",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 266.5340000530705,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 131,
+          "end_line": 158,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 182,
+          "end_line": 185,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 157,
+          "end_line": 183,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 173,
+          "end_line": 177,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 124,
+          "end_line": 128,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 181,
+          "end_line": 189,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "identifier",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 112.07729997113347,
+      "results": [
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 162,
+          "end_line": 171,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 43,
+          "end_line": 65,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 133,
+          "end_line": 143,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 29,
+          "end_line": 37,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 118,
+          "end_line": 125,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 74,
+          "end_line": 79,
+          "score": 0.012987012987012988
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "semantic",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 99.89519999362528,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 51,
+          "end_line": 78,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 43,
+          "end_line": 72,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 71,
+          "end_line": 74,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/agent/runtime.py",
+          "start_line": 11,
+          "end_line": 18,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 66,
+          "end_line": 80,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 160,
+          "end_line": 165,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 103,
+          "end_line": 110,
+          "score": 0.013513513513513514
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "semantic",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 111.80620000232011,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 1,
+          "end_line": 51,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 51,
+          "end_line": 78,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 103,
+          "end_line": 110,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 53,
+          "end_line": 68,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 221,
+          "end_line": 223,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 194,
+          "end_line": 222,
+          "score": 0.013513513513513514
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "semantic",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 228.52870007045567,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 213,
+          "end_line": 230,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 161,
+          "end_line": 171,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/logging_config.py",
+          "start_line": 24,
+          "end_line": 42,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 44,
+          "end_line": 45,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 112,
+          "end_line": 147,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 1,
+          "end_line": 51,
+          "score": 0.013333333333333334
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "semantic",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 91.58990008290857,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 112,
+          "end_line": 147,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 1,
+          "end_line": 51,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 146,
+          "end_line": 160,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 38,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 32,
+          "end_line": 33,
+          "score": 0.013333333333333334
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 76,
+          "end_line": 80,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "responsibility",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 87.28119998704642,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 1,
+          "end_line": 37,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 91,
+          "end_line": 99,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 114,
+          "end_line": 154,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 102,
+          "end_line": 115,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 71,
+          "end_line": 80,
+          "score": 0.013157894736842105
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 190,
+          "end_line": 222,
+          "score": 0.01282051282051282
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 131,
+          "end_line": 133,
+          "score": 0.012345679012345678
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "responsibility",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 88.8018999248743,
+      "results": [
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 1,
+          "end_line": 45,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 33,
+          "end_line": 49,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 268,
+          "end_line": 271,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/logging_config.py",
+          "start_line": 1,
+          "end_line": 44,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 263,
+          "end_line": 264,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 258,
+          "end_line": 259,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 107,
+          "end_line": 109,
+          "score": 0.013333333333333334
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 1,
+          "end_line": 46,
+          "score": 0.013157894736842105
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 275,
+          "end_line": 277,
+          "score": 0.012987012987012988
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 45,
+          "end_line": 80,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "responsibility",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 225.20009998697788,
+      "results": [
+        {
+          "path": "backend/config.py",
+          "start_line": 40,
+          "end_line": 41,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 16,
+          "end_line": 25,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 34,
+          "end_line": 38,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 28,
+          "end_line": 32,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 9,
+          "end_line": 10,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 6,
+          "end_line": 11,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 60,
+          "end_line": 62,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 43,
+          "end_line": 46,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 66,
+          "end_line": 70,
+          "score": 0.0136986301369863
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "responsibility",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 96.61590005271137,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 77,
+          "end_line": 88,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 66,
+          "end_line": 80,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 153,
+          "end_line": 160,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 160,
+          "end_line": 165,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 43,
+          "end_line": 72,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 131,
+          "end_line": 158,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 1,
+          "end_line": 37,
+          "score": 0.013513513513513514
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "cross_file",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 93.14819995779544,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 102,
+          "end_line": 115,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 138,
+          "end_line": 144,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 131,
+          "end_line": 158,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 173,
+          "end_line": 177,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "cross_file",
+      "repeat": 0,
+      "rank": 4,
+      "latency_ms": 97.74600004311651,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 1,
+          "end_line": 46,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 43,
+          "end_line": 65,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 112,
+          "end_line": 147,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 74,
+          "end_line": 79,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 161,
+          "end_line": 171,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 81,
+          "end_line": 113,
+          "score": 0.012987012987012988
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "cross_file",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 237.14579991064966,
+      "results": [
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 33,
+          "end_line": 49,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 1,
+          "end_line": 45,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 263,
+          "end_line": 264,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/logging_config.py",
+          "start_line": 1,
+          "end_line": 44,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 1,
+          "end_line": 46,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 252,
+          "end_line": 254,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 268,
+          "end_line": 271,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/llm/client.py",
+          "start_line": 1,
+          "end_line": 54,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 258,
+          "end_line": 259,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 133,
+          "end_line": 143,
+          "score": 0.013333333333333334
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "cross_file",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 90.42429993860424,
+      "results": [
+        {
+          "path": "backend/api/main.py",
+          "start_line": 181,
+          "end_line": 189,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 138,
+          "end_line": 144,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 110,
+          "end_line": 116,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 221,
+          "end_line": 223,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.013157894736842105
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "error",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 96.5792000060901,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 77,
+          "end_line": 88,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 66,
+          "end_line": 80,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 105,
+          "end_line": 107,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 241,
+          "end_line": 248,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 156,
+          "end_line": 169,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 114,
+          "end_line": 154,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 227,
+          "end_line": 236,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 94,
+          "end_line": 96,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 1,
+          "end_line": 37,
+          "score": 0.014285714285714285
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "error",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 77.08809990435839,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 131,
+          "end_line": 133,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 161,
+          "end_line": 191,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 199,
+          "end_line": 201,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 81,
+          "end_line": 108,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 221,
+          "end_line": 223,
+          "score": 0.012987012987012988
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "error",
+      "repeat": 0,
+      "rank": 3,
+      "latency_ms": 81.59079996403307,
+      "results": [
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 17,
+          "end_line": 18,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 118,
+          "end_line": 125,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 29,
+          "end_line": 37,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 99,
+          "end_line": 108,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 66,
+          "end_line": 70,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 82,
+          "end_line": 89,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 43,
+          "end_line": 65,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 28,
+          "end_line": 32,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 40,
+          "end_line": 41,
+          "score": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "configuration",
+      "repeat": 0,
+      "rank": 1,
+      "latency_ms": 240.64919992815703,
+      "results": [
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 16,
+          "end_line": 25,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 66,
+          "end_line": 70,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 28,
+          "end_line": 32,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 6,
+          "end_line": 11,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 40,
+          "end_line": 41,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 34,
+          "end_line": 38,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 9,
+          "end_line": 10,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 252,
+          "end_line": 254,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.0136986301369863
+        }
+      ]
+    },
+    {
+      "id": "q01",
+      "type": "identifier",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 92.23199996631593,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 51,
+          "end_line": 78,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 103,
+          "end_line": 110,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 34,
+          "end_line": 48,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 137,
+          "end_line": 160,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 43,
+          "end_line": 72,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 71,
+          "end_line": 74,
+          "score": 0.013333333333333334
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "identifier",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 83.33539997693151,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 99,
+          "end_line": 108,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 128,
+          "end_line": 130,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 146,
+          "end_line": 159,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 82,
+          "end_line": 89,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 111,
+          "end_line": 115,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.013157894736842105
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "identifier",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 90.0097000412643,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 131,
+          "end_line": 158,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 182,
+          "end_line": 185,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 157,
+          "end_line": 183,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 173,
+          "end_line": 177,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 124,
+          "end_line": 128,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 181,
+          "end_line": 189,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "identifier",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 260.04800002556294,
+      "results": [
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 162,
+          "end_line": 171,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 43,
+          "end_line": 65,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 133,
+          "end_line": 143,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 29,
+          "end_line": 37,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 118,
+          "end_line": 125,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 74,
+          "end_line": 79,
+          "score": 0.012987012987012988
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "semantic",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 87.85450004506856,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 51,
+          "end_line": 78,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 43,
+          "end_line": 72,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 71,
+          "end_line": 74,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/agent/runtime.py",
+          "start_line": 11,
+          "end_line": 18,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 66,
+          "end_line": 80,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 160,
+          "end_line": 165,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 103,
+          "end_line": 110,
+          "score": 0.013513513513513514
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "semantic",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 84.5857000676915,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 1,
+          "end_line": 51,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 51,
+          "end_line": 78,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 103,
+          "end_line": 110,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 53,
+          "end_line": 68,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 221,
+          "end_line": 223,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 194,
+          "end_line": 222,
+          "score": 0.013513513513513514
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "semantic",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 147.10329996887594,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 213,
+          "end_line": 230,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 161,
+          "end_line": 171,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 77,
+          "end_line": 104,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/logging_config.py",
+          "start_line": 24,
+          "end_line": 42,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 44,
+          "end_line": 45,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 112,
+          "end_line": 147,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 1,
+          "end_line": 51,
+          "score": 0.013333333333333334
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "semantic",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 230.874800006859,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 188,
+          "end_line": 213,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 112,
+          "end_line": 147,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 1,
+          "end_line": 51,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 146,
+          "end_line": 160,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 38,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 32,
+          "end_line": 33,
+          "score": 0.013333333333333334
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 76,
+          "end_line": 80,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "responsibility",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 94.11519998684525,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 1,
+          "end_line": 37,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 91,
+          "end_line": 99,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 114,
+          "end_line": 154,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 102,
+          "end_line": 115,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 71,
+          "end_line": 80,
+          "score": 0.013157894736842105
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 190,
+          "end_line": 222,
+          "score": 0.01282051282051282
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 131,
+          "end_line": 133,
+          "score": 0.012345679012345678
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "responsibility",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 97.89630002342165,
+      "results": [
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 1,
+          "end_line": 45,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 33,
+          "end_line": 49,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 268,
+          "end_line": 271,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/logging_config.py",
+          "start_line": 1,
+          "end_line": 44,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 263,
+          "end_line": 264,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 258,
+          "end_line": 259,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 107,
+          "end_line": 109,
+          "score": 0.013333333333333334
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 1,
+          "end_line": 46,
+          "score": 0.013157894736842105
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 275,
+          "end_line": 277,
+          "score": 0.012987012987012988
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 45,
+          "end_line": 80,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "responsibility",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 281.78089996799827,
+      "results": [
+        {
+          "path": "backend/config.py",
+          "start_line": 40,
+          "end_line": 41,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 16,
+          "end_line": 25,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 34,
+          "end_line": 38,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 28,
+          "end_line": 32,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 9,
+          "end_line": 10,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 6,
+          "end_line": 11,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 60,
+          "end_line": 62,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 43,
+          "end_line": 46,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 66,
+          "end_line": 70,
+          "score": 0.0136986301369863
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "responsibility",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 91.71609999611974,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 77,
+          "end_line": 88,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 66,
+          "end_line": 80,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 153,
+          "end_line": 160,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 160,
+          "end_line": 165,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 43,
+          "end_line": 72,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 131,
+          "end_line": 158,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 1,
+          "end_line": 37,
+          "score": 0.013513513513513514
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "cross_file",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 96.82609990704805,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 102,
+          "end_line": 115,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 138,
+          "end_line": 144,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 131,
+          "end_line": 158,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 173,
+          "end_line": 177,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "cross_file",
+      "repeat": 1,
+      "rank": 4,
+      "latency_ms": 156.87599999364465,
+      "results": [
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 212,
+          "end_line": 230,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 1,
+          "end_line": 46,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 43,
+          "end_line": 65,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 112,
+          "end_line": 147,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 74,
+          "end_line": 79,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 161,
+          "end_line": 171,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 81,
+          "end_line": 113,
+          "score": 0.012987012987012988
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.01282051282051282
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "cross_file",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 269.700099946931,
+      "results": [
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 33,
+          "end_line": 49,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/conversations.py",
+          "start_line": 1,
+          "end_line": 45,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 263,
+          "end_line": 264,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/logging_config.py",
+          "start_line": 1,
+          "end_line": 44,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 1,
+          "end_line": 46,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 252,
+          "end_line": 254,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 268,
+          "end_line": 271,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/llm/client.py",
+          "start_line": 1,
+          "end_line": 54,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 258,
+          "end_line": 259,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 133,
+          "end_line": 143,
+          "score": 0.013333333333333334
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "cross_file",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 111.2788999453187,
+      "results": [
+        {
+          "path": "backend/api/main.py",
+          "start_line": 181,
+          "end_line": 189,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 138,
+          "end_line": 144,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 110,
+          "end_line": 116,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 221,
+          "end_line": 223,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 36,
+          "end_line": 67,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 53,
+          "end_line": 74,
+          "score": 0.0136986301369863
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.013157894736842105
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "error",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 126.79620005656034,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 77,
+          "end_line": 88,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 81,
+          "end_line": 110,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 66,
+          "end_line": 80,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 105,
+          "end_line": 107,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 241,
+          "end_line": 248,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 156,
+          "end_line": 169,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 114,
+          "end_line": 154,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 227,
+          "end_line": 236,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 94,
+          "end_line": 96,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 1,
+          "end_line": 37,
+          "score": 0.014285714285714285
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "error",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 297.8557999012992,
+      "results": [
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 131,
+          "end_line": 133,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 107,
+          "end_line": 138,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/projects.py",
+          "start_line": 109,
+          "end_line": 132,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 189,
+          "end_line": 214,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 161,
+          "end_line": 189,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 161,
+          "end_line": 191,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 199,
+          "end_line": 201,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 81,
+          "end_line": 108,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 202,
+          "end_line": 209,
+          "score": 0.013513513513513514
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 221,
+          "end_line": 223,
+          "score": 0.012987012987012988
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "error",
+      "repeat": 1,
+      "rank": 3,
+      "latency_ms": 108.79339999519289,
+      "results": [
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 17,
+          "end_line": 18,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 118,
+          "end_line": 125,
+          "score": 0.016129032258064516
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 29,
+          "end_line": 37,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 99,
+          "end_line": 108,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 66,
+          "end_line": 70,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 82,
+          "end_line": 89,
+          "score": 0.014705882352941176
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/rag/semantic.py",
+          "start_line": 43,
+          "end_line": 65,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 28,
+          "end_line": 32,
+          "score": 0.014084507042253521
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 40,
+          "end_line": 41,
+          "score": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "configuration",
+      "repeat": 1,
+      "rank": 1,
+      "latency_ms": 93.52430002763867,
+      "results": [
+        {
+          "path": "backend/config.py",
+          "start_line": 26,
+          "end_line": 32,
+          "score": 0.01639344262295082
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 16,
+          "end_line": 25,
+          "score": 0.015873015873015872
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 66,
+          "end_line": 70,
+          "score": 0.015625
+        },
+        {
+          "path": "backend/core/llm/registry.py",
+          "start_line": 28,
+          "end_line": 32,
+          "score": 0.015384615384615385
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 6,
+          "end_line": 11,
+          "score": 0.015151515151515152
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 40,
+          "end_line": 41,
+          "score": 0.014925373134328358
+        },
+        {
+          "path": "backend/config.py",
+          "start_line": 34,
+          "end_line": 38,
+          "score": 0.014492753623188406
+        },
+        {
+          "path": "backend/core/agent/read_tools.py",
+          "start_line": 9,
+          "end_line": 10,
+          "score": 0.014285714285714285
+        },
+        {
+          "path": "backend/api/main.py",
+          "start_line": 252,
+          "end_line": 254,
+          "score": 0.013888888888888888
+        },
+        {
+          "path": "backend/core/rag/index.py",
+          "start_line": 113,
+          "end_line": 126,
+          "score": 0.0136986301369863
+        }
+      ]
+    }
+  ],
+  "warmup_seconds_including_model_load": 0.09748430002946407,
+  "metrics": {
+    "hit_at_1": 0.9,
+    "hit_at_3": 0.95,
+    "hit_at_5": 1.0,
+    "hit_at_10": 1.0,
+    "mrr_at_10": 0.9291666666666666,
+    "p50_ms": 97.28604997508228,
+    "p95_ms": 269.700099946931
+  }
+}

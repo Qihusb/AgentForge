@@ -14,8 +14,8 @@ BM25 适合标识符匹配，Dense 可捕捉语义。两路各保留前 max(5 ×
 
 ## Agent Runtime
 
-`run_agent` 将工具 Schema 发送模型，将工具结果作为 tool 消息回传。默认最多 12 次模型轮次、每工具调用超时 15 秒、连续同名同参数调用 3 次；再重复时终止。参数经 Pydantic 校验，未知工具、超时及部分执行异常返回结构化错误。服务负责取消、失败处理和状态保存；超时不能保证后台线程已停止。详见 [runtime](../backend/core/agent/runtime.py)、[工具](../backend/core/agent/read_tools.py)、[服务](../backend/core/agent/service.py)。
+`run_agent` 将工具 Schema 发送模型，将工具结果作为 tool 消息回传。默认最多 12 次模型轮次、每工具调用超时 15 秒、连续同名同参数调用 3 次；再重复时终止。只读 Agent 服务将工具超时设为 120 秒以容纳冷启动和重排。参数经 Pydantic 校验，未知工具、超时及部分执行异常返回结构化错误。服务负责取消、失败处理和状态保存；超时不能保证后台线程已停止。详见 [runtime](../backend/core/agent/runtime.py)、[工具](../backend/core/agent/read_tools.py)、[服务](../backend/core/agent/service.py)。
 
 ## 上下文与工程
 
-普通对话和 Agent 路径不同；Agent 从当前任务开始，逐轮追加模型消息与工具结果，知识工具结果来自 BM25。当前没有完整 Token 预算、压缩或长期记忆管理。模型客户端支持多模型配置、流式响应、调用耗时与 usage 记录；项目和会话保存在 SQLite。调用日志和工具事件不等于完整可观测 Trace。[模型](../backend/core/llm/client.py) · [会话](../backend/core/rag/conversations.py)
+普通对话和 Agent 路径不同；Agent 从当前任务开始，逐轮追加模型消息与工具结果。知识工具复用现有检索，由调用方指定模式、重排、Top-K 上限和降级策略，模型只能提供查询与受上限约束的结果数量；候选规模固定为 max(5 × Top-K, 20)。模型不可用时允许降级的请求返回原始及实际模式和原因，严格模式返回错误。当前没有完整 Token 预算、压缩或长期记忆管理。模型客户端支持多模型配置、流式响应、调用耗时与 usage 记录；项目和会话保存在 SQLite。调用日志和工具事件不等于完整可观测 Trace。[模型](../backend/core/llm/client.py) · [会话](../backend/core/rag/conversations.py)
