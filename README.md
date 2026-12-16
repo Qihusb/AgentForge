@@ -8,7 +8,7 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ![AgentForge 项目工作区和知识库界面](docs/assets/screenshots/overview.png)
 
-[快速启动](docs/quickstart.md) · [架构](docs/architecture.md) · [技术设计](docs/technical-design.md) · [功能审查](docs/project-status.md) · [评测](docs/evaluation.md) · [路线图](docs/roadmap.md)
+[快速启动](docs/quickstart.md) · [架构](docs/architecture.md) · [技术设计](docs/technical-design.md) · [Implementation Status](docs/project-status.md) · [评测](docs/evaluation.md) · [路线图](docs/roadmap.md)
 
 ## Overview｜项目概览
 
@@ -16,7 +16,7 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ## Demo｜运行效果
 
-以上截图展示了项目工作区、已索引文件和向量索引状态。以下是用户提供的真实运行截图，以 LeetCode Hot 100 项目为例，展示知识问答及检索进度：
+以上截图展示项目工作区、已索引文件和向量索引状态。以下以 LeetCode Hot 100 代码仓库为例，展示检索、重排序及模型复用过程：
 
 **检索与重排过程**：界面显示模型准备、向量化、候选匹配、重排及回答。
 
@@ -26,11 +26,11 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ![知识问答中的模型复用和检索过程](docs/assets/screenshots/retrieval-cached.png)
 
-两张问答截图反映不同运行状态，其中包含模型加载等开销，不能作为严格的性能对照。截图展示的是知识问答模式，不代表只读 Agent 的工具调用已完成真实模型验证。[演示指南](docs/demo-guide.md)包含启动步骤和后续截图清单。
+截图展示的是知识问答模式。[演示指南](docs/demo-guide.md)介绍本地运行方式。
 
 ## Features｜核心能力
 
-- **仓库索引**：按 Python AST、文档标题和配置键分块，保存路径与行号，通过文件哈希和模型指纹复用结果；当前不索引 Vue、TypeScript 文件。
+- **仓库索引**：按 Python AST、文档标题和配置键分块；JavaScript、TypeScript、Vue、Java 与 C/C++ 采用按行分块。保存路径与行号，通过文件哈希和模型指纹复用结果。
 - **检索**：BM25、Dense 和 Hybrid；按排名融合、去重及可选 Reranker。向量不可用时需手动选择 BM25 并关闭重排。
 - **只读 Agent**：工具 Schema、参数校验、超时、重复调用和模型轮次限制；知识工具复用检索模块，支持用户选择检索方式和可选重排，模型只能在用户的 Top-K 上限内请求。模型不可用时标明实际模式和降级原因。
 - **工程基础**：OpenAI Chat Completions 兼容模型配置、流式对话、SQLite 会话与索引持久化、模型调用日志。
@@ -71,7 +71,7 @@ flowchart TD
 
 ## Technical Design｜关键技术设计
 
-索引构建和查询流程、代码分块、缓存失效及运行边界见[技术设计](docs/technical-design.md)和[架构说明](docs/architecture.md)。支持混合检索不代表已证明其优于 BM25。
+索引构建和查询流程、代码分块、缓存失效及运行边界见[技术设计](docs/technical-design.md)和[架构说明](docs/architecture.md)。
 
 | 模块 | 职责 | 入口 |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ npm run dev
 | 模块 | 状态 | 边界 |
 | --- | --- | --- |
 | 模型对话、项目索引、会话保存 | 已实现 | 面向单机使用 |
-| 混合检索与重排 | 已实现 | 依赖本地模型，效果待评测 |
+| 混合检索与重排 | 已实现 | 已完成首轮内部检索评测 |
 | 只读 Agent | 部分实现 | 无文件修改、命令执行或完整规划 |
 | 长期记忆、沙箱、自动评测 | 规划中 | 尚无完整实现 |
 
@@ -120,7 +120,7 @@ python -m pytest -q
 cd frontend && npm run build
 ```
 
-内部固定语料、20 条查询，每组预热后重复两轮：
+以下为优化前的历史实验：固定语料、20 条查询，每组预热后重复两轮：
 
 | 方案 | Hit@1 | Hit@5 | MRR@10 | P50 ms | P95 ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -129,22 +129,24 @@ cd frontend && npm run build
 | Hybrid | 0.60 | 0.90 | 0.732 | 108.22 | 263.06 |
 | Hybrid + Rerank | 0.80 | 1.00 | 0.883 | 3724.77 | 7216.74 |
 
-结果仅适用于本项目小型内部数据集；实验中本地依赖安装与部分重排测量重叠，延迟应在空闲机器上复测。Embedding 和 Reranker 在本机经过真实模型推理；Agent 与检索工具连接经 Mock 测试，尚无真实 LLM 端到端任务成功率。[实验环境、复现命令和案例分析](benchmarks/retrieval/README.md) · [测试说明](docs/evaluation.md) · [运行诊断](docs/runtime-diagnostics.md)
+结果仅适用于本项目小型内部数据集；实验中本地依赖安装与部分重排测量重叠，延迟应在空闲机器上复测。Embedding 和 Reranker 在本机经过真实模型推理；Agent 与检索工具连接经 Mock 测试，尚无真实 LLM 端到端任务成功率。[实验环境、复现命令和案例分析](benchmarks/retrieval/README.md) · [测试说明](docs/evaluation.md) · [Troubleshooting](docs/runtime-diagnostics.md)
 
 ![四组检索质量对比](benchmarks/retrieval/figures/retrieval-quality.svg)
 
 ## Limitations｜当前限制
 
-单机 SQLite 与 JSON 索引不适合高并发或大型仓库；检索仅覆盖指定文件类型。工具调用约束不构成沙箱；会话持久化不构成长期记忆；多轮工具调用不等于任务规划。模型调用日志不是完整 Agent Trace。
+单机 SQLite 与 JSON 索引不适合高并发或大型仓库；新增语言当前采用按行分块。Agent 会携带有限的会话历史，但没有完整 Token 预算和上下文压缩。截图展示知识问答，真实 Agent 工具调用仍待验证。工具调用约束不构成沙箱；会话持久化不构成长期记忆；多轮工具调用不等于任务规划。模型调用日志不是完整 Agent Trace。
 
 ## Roadmap｜后续规划
 
-研发目标及完成判定见[路线图](docs/roadmap.md)。
+**已实现**：多模型与流式对话、仓库索引与增量向量化、混合检索与重排、只读 Agent、工具约束、会话持久化、检索评测和自动化测试。
+
+**当前研发重点**：真实 Agent 端到端验证、检索评测改进、执行过程展示。
+
+**近期规划**：上下文预算与压缩、长期记忆、任务规划和 Agent 任务评测。
+
+**长期方向**：自主代码编辑、沙箱执行、测试驱动自我修正、Agent Harness 和生产部署。详见[路线图](docs/roadmap.md)。
 
 ## Project Structure｜项目结构
 
 `backend/api` 提供 HTTP 接口；`backend/core` 包含模型、检索和 Agent；`frontend` 是交互界面；`modeltools` 说明本地模型准备；`docs` 保存项目文档。
-
-## License
-
-尚未指定开源许可证；使用和再分发权限由项目所有者确定。

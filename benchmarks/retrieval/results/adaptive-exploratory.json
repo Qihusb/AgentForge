@@ -1,0 +1,109 @@
+{
+  "status": "exploratory",
+  "scope": "v1 only, not independently held out; no live routing",
+  "hit_at_1": 0.9,
+  "hit_at_5": 1.0,
+  "mrr_at_10": 0.9291666666666666,
+  "queries": [
+    {
+      "id": "q01",
+      "route": "bm25",
+      "rank": 1
+    },
+    {
+      "id": "q02",
+      "route": "bm25",
+      "rank": 1
+    },
+    {
+      "id": "q03",
+      "route": "bm25",
+      "rank": 1
+    },
+    {
+      "id": "q04",
+      "route": "bm25",
+      "rank": 1
+    },
+    {
+      "id": "q05",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q06",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q07",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q08",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q09",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q10",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q11",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q12",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q13",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q14",
+      "route": "dense",
+      "rank": 4
+    },
+    {
+      "id": "q15",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q16",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q17",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q18",
+      "route": "dense",
+      "rank": 1
+    },
+    {
+      "id": "q19",
+      "route": "dense",
+      "rank": 3
+    },
+    {
+      "id": "q20",
+      "route": "dense",
+      "rank": 1
+    }
+  ]
+}

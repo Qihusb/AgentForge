@@ -1,0 +1,37 @@
+{
+  "baseline_revision": "517a9a4",
+  "index_source_sha256": "dfc28da441973209651d9568c28d600769aadf66adfe6d49707dd85ae492ea5a",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "notes": "Synthetic data, one warmup and seven repeats; dense uses mocked 64-dimensional embeddings. Excludes index build and model inference. Not a production benchmark.",
+  "results": [
+    {
+      "chunks": 100,
+      "prior_p50_ms": 0.5449999589473009,
+      "optimized_p50_ms": 0.26020000223070383,
+      "ranking_and_score_equal": true,
+      "dense_prior_p50_ms": 0.9469999931752682,
+      "dense_optimized_p50_ms": 0.23840006906539202,
+      "dense_ranking_equal": true
+    },
+    {
+      "chunks": 1000,
+      "prior_p50_ms": 8.270499994978309,
+      "optimized_p50_ms": 4.1856999741867185,
+      "ranking_and_score_equal": true,
+      "dense_prior_p50_ms": 10.059699998237193,
+      "dense_optimized_p50_ms": 2.219200017862022,
+      "dense_ranking_equal": true
+    },
+    {
+      "chunks": 5000,
+      "prior_p50_ms": 34.49059999547899,
+      "optimized_p50_ms": 17.799400025978684,
+      "ranking_and_score_equal": true,
+      "dense_prior_p50_ms": 45.409100013785064,
+      "dense_optimized_p50_ms": 11.833800002932549,
+      "dense_ranking_equal": true
+    }
+  ]
+}
