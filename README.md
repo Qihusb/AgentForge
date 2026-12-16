@@ -6,6 +6,8 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 **Python · FastAPI · Vue 3 · TypeScript · SQLite**
 
+![AgentForge 项目工作区和知识库界面](docs/assets/screenshots/overview.png)
+
 [快速启动](docs/quickstart.md) · [架构](docs/architecture.md) · [技术设计](docs/technical-design.md) · [功能审查](docs/project-status.md) · [评测](docs/evaluation.md) · [路线图](docs/roadmap.md)
 
 ## Overview｜项目概览
@@ -14,7 +16,17 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ## Demo｜运行效果
 
-真实运行截图尚待验证后补充；[演示指南](docs/demo-guide.md)包含隔离数据库、操作步骤和截图清单。可尝试提问：定位混合检索函数，说明 BM25、向量检索和 RRF 如何协同工作。
+以上截图展示了项目工作区、已索引文件和向量索引状态。以下是用户提供的真实运行截图，以 LeetCode Hot 100 项目为例，展示知识问答及检索进度：
+
+**检索与重排过程**：界面显示模型准备、向量化、候选匹配、重排及回答。
+
+![知识问答中的检索和重排过程](docs/assets/screenshots/retrieval-rerank.png)
+
+**复用已加载模型**：界面显示模型复用、向量化与候选匹配过程。
+
+![知识问答中的模型复用和检索过程](docs/assets/screenshots/retrieval-cached.png)
+
+两张问答截图反映不同运行状态，其中包含模型加载等开销，不能作为严格的性能对照。截图展示的是知识问答模式，不代表只读 Agent 的工具调用已完成真实模型验证。[演示指南](docs/demo-guide.md)包含启动步骤和后续截图清单。
 
 ## Features｜核心能力
 
