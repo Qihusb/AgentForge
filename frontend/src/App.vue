@@ -44,7 +44,7 @@ function handleCitation(event: MouseEvent, sources: Source[] = []) {
 type Source = { path: string; start_line: number; end_line: number; text: string; score: number }
 type Message = { role: 'user' | 'assistant'; content: string; sources?: Source[]; elapsedSeconds?: number; createdAt?: number; retrievalProgress?: ProgressStage[]; interrupted?: boolean }
 type SearchSettings = { path: string; language: string; mode: string; topK: number; rerank: boolean }
-type Conversation = { searchSettings?: SearchSettings; id: string; title: string; messages: Message[]; updated: number; projectId?: string; pinned?: boolean }
+type Conversation = { mode?: 'rag' | 'agent'; searchSettings?: SearchSettings; id: string; title: string; messages: Message[]; updated: number; projectId?: string; pinned?: boolean }
 type Theme = 'light' | 'dark' | 'system'
 const storage = {
   read<T>(key: string, fallback: T): T { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback } catch { return fallback } },
@@ -57,6 +57,9 @@ const theme = ref<Theme>(storage.read('agentforge.theme', 'system'))
 const temperature = ref<number>(storage.read('agentforge.temperature', 0.7))
 const maxTokens = ref<number>(storage.read('agentforge.maxTokens', 2048))
 const input = ref('')
+const draftMode = ref<'rag' | 'agent'>('rag')
+const agentEvents = ref<Array<{type: string; name?: string; result?: unknown}>>([])
+const agentStatus = ref('')
 const copiedMessage = ref<string | null>(null)
 const editingIndex = ref<number | null>(null)
 const editText = ref('')
@@ -500,7 +503,7 @@ async function send(edit?: { index: number; value: string; regenerate?: boolean 
   const content = (edit ? edit.value : input.value).trim()
   if (!content || loading.value) return
   if (!active.value) {
-    const chat: Conversation = { id: crypto.randomUUID(), title: content.slice(0, 28), messages: [], updated: Date.now(), projectId: selectedProjectId.value || undefined, searchSettings: { ...draftSearch.value } }
+    const chat: Conversation = { id: crypto.randomUUID(), title: content.slice(0, 28), messages: [], updated: Date.now(), projectId: selectedProjectId.value || undefined, mode: selectedProjectId.value ? draftMode.value : undefined, searchSettings: { ...draftSearch.value } }
     conversations.value.unshift(chat); activeId.value = chat.id
   }
   const chat = active.value!
@@ -517,6 +520,24 @@ async function send(edit?: { index: number; value: string; regenerate?: boolean 
   const elapsedTimer = setInterval(() => { progressNow.value = Date.now(); elapsedSeconds.value = Math.floor((progressNow.value-started)/1000) }, 1000)
   let assistant: Message | undefined
   try {
+    if (chat.mode === 'agent' && chat.projectId) {
+      requestStatus.value = '启动只读 Agent'; agentEvents.value = []; agentStatus.value = 'running'
+      const created = await fetch('/api/agent/read-only/runs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({project_id: chat.projectId, task: content, model: model.value || null}) })
+      if (!created.ok) throw new Error('无法启动 Agent 任务')
+      const run = await created.json()
+      while (true) {
+        if (controller?.signal.aborted) { await fetch(`/api/agent/read-only/runs/${run.id}/cancel`, {method:'POST'}); throw new DOMException('已取消', 'AbortError') }
+        const response = await fetch(`/api/agent/read-only/runs/${run.id}`)
+        if (!response.ok) throw new Error('无法获取 Agent 任务状态')
+        const state = await response.json(); agentEvents.value = state.events || []; agentStatus.value = state.status
+        if (state.status !== 'running') {
+          chat.messages.push({role:'assistant', content: state.answer || state.reason || `任务状态：${state.status}`, createdAt:Date.now()})
+          break
+        }
+        await new Promise(resolve => setTimeout(resolve, 700))
+      }
+      return
+    }
     let outgoingMessages: Array<{ role: string; content: string }> = [...chat.messages]
     let sources: Source[] = []
     if (chat.projectId) {
@@ -633,7 +654,7 @@ async function send(edit?: { index: number; value: string; regenerate?: boolean 
           </div>
         </div>
       </nav>
-      <div class="composer-area"><button v-if="showScrollButton" type="button" class="scroll-bottom" aria-label="滚动到底部" @click="scrollToBottom">↓</button><div v-if="error" class="error-message" role="alert">{{ error }} <button aria-label="关闭提示" @click="error = ''">×</button></div><div v-if="currentProject" class="composer-project"><span aria-hidden="true">▱</span><span class="composer-project-name" :title="currentProject.name">{{ currentProject.name }}</span><button v-if="!active" type="button" :disabled="loading" aria-label="取消当前项目" title="取消当前项目" @click="clearProject">×</button></div><form class="composer" @submit.prevent="send()"><div v-if="currentProject && (chatSearch.path || chatSearch.language)" class="scope-label">检索范围：{{ chatSearch.path || '整个项目' }} {{ chatSearch.language }} <button type="button" @click="chatSearch.path = ''; chatSearch.language = ''">×</button></div><textarea v-model="input" rows="1" placeholder="向 AgentForge 发送消息…" aria-label="消息" @keydown="onKeydown"></textarea><div class="composer-bottom"><div class="composer-hint"><div class="add-menu-wrap"><button type="button" class="add-trigger" aria-label="添加" :aria-expanded="addMenuOpen" @click="addMenuOpen = !addMenuOpen">＋</button><div v-if="addMenuOpen" class="add-menu"><template v-if="!active"><div class="add-menu-heading">选择已有项目</div><div v-if="projects.length" class="add-project-list"><button v-for="project in projects" :key="project.id" type="button" :disabled="loading" @click="chooseDraftProject(project.id)"><span class="add-project-name">{{ project.name }}</span><span v-if="selectedProjectId === project.id" aria-label="当前选中">✓</span></button></div><div v-else class="add-menu-empty">暂无已导入的项目</div></template><button type="button" @click="importProject">添加本地项目</button></div></div><details v-if="currentProject" ref="searchSettings" class="search-settings"><summary title="检索范围与高级设置"><span>检索设置</span></summary><div class="search-popover"><div class="search-popover-title">检索设置 <small>仅当前会话</small></div><div class="search-controls"><label class="search-field path-field"><span>项目内路径</span><input v-model="chatSearch.path" placeholder="留空搜索整个项目，例如 backend/"><small>填写相对于项目根目录的文件或文件夹路径</small></label><label class="search-field"><span>文件类型</span><select v-model="chatSearch.language"><option value="">所有类型</option><option value="python">Python</option><option value="markdown">Markdown</option><option value="api">API</option></select></label><label class="search-field"><span>检索方式</span><select v-model="chatSearch.mode"><option value="hybrid">混合检索</option><option value="bm25">BM25稀疏检索</option><option value="vector">稠密向量检索</option></select></label><label class="search-field"><span>结果数量</span><input v-model.number="chatSearch.topK" type="number" min="1" max="20"></label><label class="rerank-field"><input v-model="chatSearch.rerank" type="checkbox"> 启用重排</label></div></div></details><span class="keyboard-hint">{{ sendShortcut === 'enter' ? 'Shift + Enter 换行' : 'Ctrl / ⌘ + Enter 发送' }}</span></div><div class="composer-actions"><div ref="modelPicker" class="model-picker">
+      <div class="composer-area"><button v-if="showScrollButton" type="button" class="scroll-bottom" aria-label="滚动到底部" @click="scrollToBottom">↓</button><div v-if="error" class="error-message" role="alert">{{ error }} <button aria-label="关闭提示" @click="error = ''">×</button></div><div v-if="currentProject" class="composer-project"><span aria-hidden="true">▱</span><span class="composer-project-name" :title="currentProject.name">{{ currentProject.name }}</span><button v-if="!active" type="button" :disabled="loading" aria-label="取消当前项目" title="取消当前项目" @click="clearProject">×</button></div><div v-if="currentProject" class="composer-project"><label v-if="!active">会话模式 <select v-model="draftMode"><option value="rag">知识问答</option><option value="agent">Agent（仅只读）</option></select></label><span v-else>{{ active.mode === 'agent' ? 'Agent（仅只读）' : '知识问答' }}</span></div><div v-if="active?.mode === 'agent'" class="agent-progress"><strong>Agent 执行过程 · {{ agentStatus || '尚未运行' }}</strong><div v-for="(event, i) in agentEvents" :key="i">{{ event.type }} {{ event.name }}</div></div><form class="composer" @submit.prevent="send()"><div v-if="currentProject && (chatSearch.path || chatSearch.language)" class="scope-label">检索范围：{{ chatSearch.path || '整个项目' }} {{ chatSearch.language }} <button type="button" @click="chatSearch.path = ''; chatSearch.language = ''">×</button></div><textarea v-model="input" rows="1" placeholder="向 AgentForge 发送消息…" aria-label="消息" @keydown="onKeydown"></textarea><div class="composer-bottom"><div class="composer-hint"><div class="add-menu-wrap"><button type="button" class="add-trigger" aria-label="添加" :aria-expanded="addMenuOpen" @click="addMenuOpen = !addMenuOpen">＋</button><div v-if="addMenuOpen" class="add-menu"><template v-if="!active"><div class="add-menu-heading">选择已有项目</div><div v-if="projects.length" class="add-project-list"><button v-for="project in projects" :key="project.id" type="button" :disabled="loading" @click="chooseDraftProject(project.id)"><span class="add-project-name">{{ project.name }}</span><span v-if="selectedProjectId === project.id" aria-label="当前选中">✓</span></button></div><div v-else class="add-menu-empty">暂无已导入的项目</div></template><button type="button" @click="importProject">添加本地项目</button></div></div><details v-if="currentProject" ref="searchSettings" class="search-settings"><summary title="检索范围与高级设置"><span>检索设置</span></summary><div class="search-popover"><div class="search-popover-title">检索设置 <small>仅当前会话</small></div><div class="search-controls"><label class="search-field path-field"><span>项目内路径</span><input v-model="chatSearch.path" placeholder="留空搜索整个项目，例如 backend/"><small>填写相对于项目根目录的文件或文件夹路径</small></label><label class="search-field"><span>文件类型</span><select v-model="chatSearch.language"><option value="">所有类型</option><option value="python">Python</option><option value="markdown">Markdown</option><option value="api">API</option></select></label><label class="search-field"><span>检索方式</span><select v-model="chatSearch.mode"><option value="hybrid">混合检索</option><option value="bm25">BM25稀疏检索</option><option value="vector">稠密向量检索</option></select></label><label class="search-field"><span>结果数量</span><input v-model.number="chatSearch.topK" type="number" min="1" max="20"></label><label class="rerank-field"><input v-model="chatSearch.rerank" type="checkbox"> 启用重排</label></div></div></details><span class="keyboard-hint">{{ sendShortcut === 'enter' ? 'Shift + Enter 换行' : 'Ctrl / ⌘ + Enter 发送' }}</span></div><div class="composer-actions"><div ref="modelPicker" class="model-picker">
           <button ref="modelTrigger" class="model-trigger" type="button" aria-label="选择模型" aria-haspopup="menu" :aria-expanded="modelMenuOpen" :disabled="loading || !models.length" @click="modelMenuOpen = !modelMenuOpen">
             <span class="status-dot"></span>
             <span class="model-trigger-name">{{ model ? modelName(model) : '模型未连接' }}</span>

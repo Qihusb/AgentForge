@@ -37,7 +37,7 @@ it.each(['ready', 'failed'])('索引进入 %s 后停止轮询', async finalStatu
 })
 
 it('项目进度变化不刷新文件列表，更新时间或项目变化时刷新', async () => {
-  const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ id: 'p', files: ['a.py'] }) }))
+  const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ id: 'p', files: [{ path: 'a.py', indexed: true }] }) }))
   vi.stubGlobal('fetch', fetchMock)
   const project = { id: 'p', name: '项目', status: 'indexing', updated: 'old', error: null, processed: 1 }
   const wrapper = mount(KnowledgePanel, { props: { project, source: null, wrapPreview: false, previewFontSize: 12 } })

@@ -1,0 +1,20 @@
+{"id":"q01","query":"chunks_for","type":"identifier","file":"backend/core/rag/index.py","symbol":"chunks_for","basis":"function definition"}
+{"id":"q02","query":"deduplicate_ranked","type":"identifier","file":"backend/core/rag/index.py","symbol":"deduplicate_ranked","basis":"function definition"}
+{"id":"q03","query":"build_index","type":"identifier","file":"backend/core/rag/index.py","symbol":"build_index","basis":"function definition"}
+{"id":"q04","query":"embedding_fingerprint","type":"identifier","file":"backend/core/rag/semantic.py","symbol":"embedding_fingerprint","basis":"function definition"}
+{"id":"q05","query":"split python source into functions and classes","type":"semantic","file":"backend/core/rag/index.py","symbol":"chunks_for","basis":"AST implementation"}
+{"id":"q06","query":"remove overlapping search result chunks","type":"semantic","file":"backend/core/rag/index.py","symbol":"deduplicate_ranked","basis":"overlap logic"}
+{"id":"q07","query":"reuse unchanged file embeddings during indexing","type":"semantic","file":"backend/core/rag/index.py","symbol":"build_index","basis":"hash and fingerprint reuse"}
+{"id":"q08","query":"combine sparse and vector ranking with RRF","type":"semantic","file":"backend/core/rag/index.py","symbol":"search","basis":"ranking fusion implementation"}
+{"id":"q09","query":"where are project records saved in sqlite","type":"responsibility","file":"backend/core/rag/projects.py","symbol":"connect","basis":"schema creation"}
+{"id":"q10","query":"store conversation and update existing record","type":"responsibility","file":"backend/core/rag/conversations.py","symbol":"upsert","basis":"conversation persistence"}
+{"id":"q11","query":"select default model from configuration","type":"responsibility","file":"backend/config.py","symbol":"default_model_id","basis":"default model selection"}
+{"id":"q12","query":"resolve project preview file path","type":"responsibility","file":"backend/core/rag/projects.py","symbol":"resolve_preview_path","basis":"file path validation"}
+{"id":"q13","query":"project update calls build_index and stores JSON","type":"cross_file","file":"backend/core/rag/projects.py","symbol":"update","basis":"calls build_index"}
+{"id":"q14","query":"embedding model loading and inference","type":"cross_file","file":"backend/core/rag/semantic.py","symbol":"embed","basis":"calls embedding_model"}
+{"id":"q15","query":"import browser conversation records","type":"cross_file","file":"backend/core/rag/conversations.py","symbol":"import_local","basis":"conversation import"}
+{"id":"q16","query":"api request project index search","type":"cross_file","file":"backend/api/main.py","symbol":"search_project","basis":"project search endpoint"}
+{"id":"q17","query":"reject path traversal symlink outside project","type":"error","file":"backend/core/rag/projects.py","symbol":"resolve_preview_path","basis":"path rejection"}
+{"id":"q18","query":"recover interrupted indexing after restart","type":"error","file":"backend/core/rag/projects.py","symbol":"recover_interrupted","basis":"interrupted status"}
+{"id":"q19","query":"model device CUDA unavailable error","type":"error","file":"backend/core/rag/semantic.py","symbol":"embedding_device","basis":"device validation"}
+{"id":"q20","query":"configuration duplicate model id validation","type":"configuration","file":"backend/config.py","symbol":"validate_models","basis":"configuration validator"}

@@ -61,7 +61,11 @@ async def run_agent(client, model: str, task: str, registry: ToolRegistry, *, ma
             return {"status": "completed", "answer": message.get("content"), "messages": messages}
         for call in calls:
             fn = call["function"]
-            key = (fn["name"], fn["arguments"])
+            try:
+                normalized = json.dumps(json.loads(fn["arguments"]), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            except (ValueError, TypeError):
+                normalized = fn["arguments"]
+            key = (fn["name"], normalized)
             repeats = repeats + 1 if key == previous else 1
             previous = key
             if repeats > max_repeats:

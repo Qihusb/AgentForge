@@ -275,3 +275,32 @@ async def save_conversation(chat_id: str, body: ConversationPayload):
 async def delete_conversation(chat_id: str):
     await asyncio.to_thread(conversations.delete, chat_id)
     return {"ok": True}
+
+
+# 阶段 2 只读 Agent 接口；修改与执行工具尚未启用。
+class ReadOnlyAgentRequest(BaseModel):
+    project_id: str
+    task: str = Field(min_length=1, max_length=10000)
+    model: str | None = None
+
+@app.post("/api/agent/read-only/runs")
+async def start_read_only_agent(body: ReadOnlyAgentRequest, request: Request):
+    from backend.core.agent import service
+    selected, client = resolve_model(request, body.model)
+    try:
+        return await service.start(body.project_id, body.task, client, selected.model)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+@app.get("/api/agent/read-only/runs/{run_id}")
+async def get_read_only_agent(run_id: str):
+    from backend.core.agent import service
+    state = await asyncio.to_thread(service.get, run_id)
+    if state is None: raise HTTPException(404, "任务不存在或服务已重启")
+    return state
+
+@app.post("/api/agent/read-only/runs/{run_id}/cancel")
+async def cancel_read_only_agent(run_id: str):
+    from backend.core.agent import service
+    if await asyncio.to_thread(service.get, run_id) is None: raise HTTPException(404, "任务不存在")
+    return {"cancellation_requested": service.cancel(run_id)}
