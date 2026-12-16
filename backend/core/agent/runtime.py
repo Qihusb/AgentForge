@@ -51,9 +51,10 @@ class ToolRegistry:
             return {"status": "error", "code": "execution_error", "message": str(exc)}
 
 
-async def run_agent(client, model: str, task: str, registry: ToolRegistry, *, max_steps: int = 12, tool_timeout: float = 15, max_repeats: int = 3, on_event=None, run_id="agent"):
+async def run_agent(client, model: str, task: str, registry: ToolRegistry, *, max_steps: int = 12, tool_timeout: float = 15, max_repeats: int = 3, on_event=None, run_id="agent", history=None):
     """Run sequential calls; consumers own policy, persistence and cancellation."""
-    messages: list[dict[str, Any]] = [{"role": "user", "content": task}]
+    # Recent completed conversational turns only; tool messages remain local to a run.
+    messages: list[dict[str, Any]] = list(history or []) + [{"role": "user", "content": task}]
     previous = None
     repeats = 0
     for step in range(max_steps):

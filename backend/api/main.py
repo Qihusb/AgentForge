@@ -279,17 +279,28 @@ async def delete_conversation(chat_id: str):
 
 
 # 阶段 2 只读 Agent 接口；修改与执行工具尚未启用。
+class AgentHistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=10000)
+
+
 class ReadOnlyAgentRequest(BaseModel):
     project_id: str
     task: str = Field(min_length=1, max_length=10000)
     model: str | None = None
     retrieval: RetrievalPolicy | None = None
+    history: list[AgentHistoryMessage] = Field(default_factory=list, max_length=20)
 
 @app.post("/api/agent/read-only/runs")
 async def start_read_only_agent(body: ReadOnlyAgentRequest, request: Request):
     from backend.core.agent import service
     selected, client = resolve_model(request, body.model)
     try:
+        history = [message.model_dump() for message in body.history]
+        if sum(len(message["content"]) for message in history) > 24000:
+            raise HTTPException(422, "历史上下文超过字符限制")
+        if history:
+            return await service.start(body.project_id, body.task, client, selected.model, body.retrieval, history)
         return await service.start(body.project_id, body.task, client, selected.model, body.retrieval)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc

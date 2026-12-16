@@ -34,7 +34,7 @@ class RetrievalPolicy(BaseModel):
     rerank: bool = False
     allow_fallback: bool = True
     path: str = Field(default="", max_length=1024)
-    language: Literal["", "python", "markdown", "api"] = ""
+    language: Literal["", "python", "markdown", "api", "javascript", "typescript", "vue", "java", "c", "cpp"] = ""
 
 
 def read_only_registry(project_id: str, policy: RetrievalPolicy | None = None) -> ToolRegistry:

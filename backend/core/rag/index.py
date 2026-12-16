@@ -24,7 +24,9 @@ CHUNK_CHAR_BUDGET = 1600
 CHUNK_OVERLAP_LINES = 2
 OVERLAP_THRESHOLD = 0.8
 EXCLUDED = {'.git', '.venv', 'venv', '__pycache__', 'node_modules', 'dist', 'build', '.pytest_cache', '.mypy_cache', '.tox', 'logs'}
-EXTENSIONS = {'.py': 'python', '.md': 'markdown', '.rst': 'documentation', '.yaml': 'api', '.yml': 'api', '.json': 'api'}
+EXTENSIONS = {'.py': 'python', '.md': 'markdown', '.rst': 'documentation', '.yaml': 'api', '.yml': 'api', '.json': 'api',
+              '.js': 'javascript', '.jsx': 'javascript', '.ts': 'typescript', '.tsx': 'typescript',
+              '.vue': 'vue', '.java': 'java', '.c': 'c', '.h': 'c', '.cc': 'cpp', '.cpp': 'cpp', '.hpp': 'cpp'}
 
 # 文本分词函数，提取标识符、中文字符、给BM25做词项统计
 def tokens(text):
@@ -157,7 +159,20 @@ def build_index(root, previous=None, progress=None):
                 files[rel] = prior[rel]
             else:
                 files[rel] = {'hash': digest, 'chunks': chunks_for(path, text)}
-    index = {'version': VERSION, 'root': str(root), 'files': files, 'vector_status': 'unavailable', 'vector_error': None}
+    # Store lexical statistics once; filtered searches derive subset statistics.
+    document_frequency = Counter()
+    total_terms = 0
+    document_count = 0
+    for rel, info in files.items():
+        for chunk in info['chunks']:
+            if 'term_counts' not in chunk:
+                chunk['term_counts'] = dict(Counter(tokens(rel + ' ' + chunk['name'] + ' ' + chunk.get('context', '') + ' ' + chunk['text'])))
+            counts = chunk['term_counts']
+            document_frequency.update(counts.keys())
+            total_terms += sum(counts.values())
+            document_count += 1
+    index = {'version': VERSION, 'root': str(root), 'files': files, 'vector_status': 'unavailable', 'vector_error': None,
+             'sparse_stats': {'df': dict(document_frequency), 'total_terms': total_terms, 'documents': document_count}}
     try:
         fingerprint = semantic.embedding_fingerprint()
         old_fingerprint = previous.get('embedding_fingerprint') if previous else None
@@ -196,16 +211,22 @@ def search(index, query, top_k=5, path_filter='', language='', mode='hybrid', re
             docs.append({'path': path, **chunk})
     terms = tokens(query)
     if not terms or not docs: return []
-    counts = [Counter(tokens(d['path'] + ' ' + d['name'] + ' ' + d.get('context', '') + ' ' + d['text'])) for d in docs]
-    df = Counter(t for term in set(terms) for t in [term] for c in counts if c[t])
-    avg = sum(sum(c.values()) for c in counts) / len(counts) or 1
-    if progress: progress('sparse', 0, 0, None)
     bm, vec = [], []
-    for i, c in enumerate(counts):
-        length = sum(c.values())
-        score = sum(math.log(1 + (len(docs)-df[t]+.5)/(df[t]+.5)) * c[t]*2.2/(c[t]+1.2*(.25+.75*length/avg)) for t in terms if c[t])
-        if score > 0: bm.append((i, score))
-    bm.sort(key=lambda x: x[1], reverse=True)
+    if mode in ('bm25', 'hybrid'):
+        counts = [Counter(d['term_counts']) if 'term_counts' in d else Counter(tokens(d['path'] + ' ' + d['name'] + ' ' + d.get('context', '') + ' ' + d['text'])) for d in docs]
+        stats = index.get('sparse_stats') if not path_filter and not language else None
+        if stats and stats['documents'] == len(docs):
+            df = Counter(stats['df'])
+            avg = stats['total_terms'] / len(docs) or 1
+        else:
+            df = Counter(t for term in set(terms) for t in [term] for c in counts if c[t])
+            avg = sum(sum(c.values()) for c in counts) / len(counts) or 1
+        if progress: progress('sparse', 0, 0, None)
+        for i, c in enumerate(counts):
+            length = sum(c.values())
+            score = sum(math.log(1 + (len(docs)-df[t]+.5)/(df[t]+.5)) * c[t]*2.2/(c[t]+1.2*(.25+.75*length/avg)) for t in terms if c[t])
+            if score > 0: bm.append((i, score))
+        bm.sort(key=lambda x: x[1], reverse=True)
     if mode in ('vector', 'hybrid'):
         if index.get('vector_status') != 'ready' or index.get('embedding_fingerprint') != semantic.embedding_fingerprint():
             raise semantic.ModelUnavailable('向量索引不可用或模型已变化，请配置模型并更新项目索引')
@@ -216,7 +237,13 @@ def search(index, query, top_k=5, path_filter='', language='', mode='hybrid', re
         query_vector = semantic.embed([query])[0]
         if progress: progress('embedding_' + embedding.device.type, 1, 1, 0)
         if progress: progress('matching', 0, len(docs), None)
-        vec = sorted(((i, sum(a*b for a,b in zip(query_vector, d['embedding']))) for i, d in enumerate(docs)), key=lambda x: x[1], reverse=True)
+        try:
+            import numpy as np
+            matrix = np.asarray([d['embedding'] for d in docs], dtype=np.float64)
+            values = matrix @ np.asarray(query_vector, dtype=np.float64)
+            vec = sorted(enumerate(values.tolist()), key=lambda x: x[1], reverse=True)
+        except ImportError:
+            vec = sorted(((i, sum(a*b for a,b in zip(query_vector, d['embedding']))) for i, d in enumerate(docs)), key=lambda x: x[1], reverse=True)
         if progress: progress('matching', len(docs), len(docs), 0)
     if progress: progress('ranking', 0, 0, None)
     fused = Counter()
@@ -227,4 +254,4 @@ def search(index, query, top_k=5, path_filter='', language='', mode='hybrid', re
         texts = [docs[i].get('context', '') + '\n' + docs[i]['text'][:4000] for i, _ in candidates]
         scores = semantic.rerank_progress(query, texts, progress) if progress else semantic.rerank(query, texts)
         candidates = sorted(((item[0], float(score)) for item, score in zip(candidates, scores)), key=lambda x: x[1], reverse=True)
-    return [{**docs[i], 'score': score} for i, score in candidates[:top_k]]
+    return [{**{k: v for k, v in docs[i].items() if k != 'term_counts'}, 'score': score} for i, score in candidates[:top_k]]
