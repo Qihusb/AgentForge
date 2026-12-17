@@ -1,5 +1,5 @@
 export type AgentEvent = {
-  type: string; name?: string; request_id?: string; step?: number; duration_ms?: number
+  type: string; name?: string; call_id?: string; request_id?: string; step?: number; duration_ms?: number
   status?: string; error_code?: string; requested_mode?: string; actual_mode?: string
   actual_rerank?: boolean; top_k?: number; fallback_reason?: string | null; result_count?: number | null
 }

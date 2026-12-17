@@ -6,9 +6,11 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 **Python · FastAPI · Vue 3 · TypeScript · SQLite**
 
+[![CI](https://github.com/Qihusb/AgentForge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Qihusb/AgentForge/actions/workflows/ci.yml)
+
 ![AgentForge 项目工作区和知识库界面](docs/assets/screenshots/overview.png)
 
-[快速启动](docs/quickstart.md) · [架构](docs/architecture.md) · [技术设计](docs/technical-design.md) · [Implementation Status](docs/project-status.md) · [评测](docs/evaluation.md) · [路线图](docs/roadmap.md)
+[快速启动](docs/quickstart.md) · [架构](docs/architecture.md) · [技术设计](docs/technical-design.md) · [Implementation Status](docs/project-status.md) · [评测](docs/evaluation.md) · [路线图](docs/roadmap.md) · [发布候选](docs/release-notes-v0.1.0.md)
 
 ## Overview｜项目概览
 
