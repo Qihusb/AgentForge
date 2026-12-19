@@ -17,8 +17,8 @@ const items = computed(() => {
 </script>
 
 <template>
-  <section class="agent-progress" aria-label="Agent 执行时间线">
-    <strong>Agent 执行过程 · {{ status || '尚未运行' }}</strong>
+  <details class="agent-progress" aria-label="Agent 执行时间线">
+    <summary>执行过程 <span>{{ status || '尚未运行' }}<template v-if="items.length"> · {{ items.length }} 步</template></span></summary>
     <ol class="timeline">
       <li v-for="(event, i) in items" :key="i">
         <div class="event-heading">
@@ -31,11 +31,15 @@ const items = computed(() => {
         <div v-if="event.fallback_reason">降级：{{ event.fallback_reason }}</div>
       </li>
     </ol>
-  </section>
+  </details>
 </template>
 
 <style scoped>
 .timeline { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .timeline li { border-left: 2px solid var(--accent, #99502e); padding: 4px 10px; font-size: 12px; overflow-wrap: anywhere; }
 .event-heading { display: flex; gap: 10px; flex-wrap: wrap; }
+.agent-progress { margin: 0 0 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--box); color: var(--text); font-size: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+summary span { color: var(--muted); font-weight: 400; }
+.timeline { max-height: 180px; overflow-y: auto; }
 </style>
