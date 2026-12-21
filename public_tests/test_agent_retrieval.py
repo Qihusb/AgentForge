@@ -18,7 +18,7 @@ def project(monkeypatch):
 @pytest.mark.parametrize("mode,rerank", [("bm25", False), ("vector", False), ("hybrid", False), ("hybrid", True)])
 async def test_modes_and_cost_limit(project, monkeypatch, mode, rerank):
     calls = []
-    def fake_search(index, query, top_k, path, language, selected, use_rerank):
+    def fake_search(index, query, top_k, path, language, selected, use_rerank, progress=None):
         calls.append((selected, use_rerank, top_k))
         return [{"path": "example.py", "embedding": [0.1, 0.2]}]
     monkeypatch.setattr(read_tools, "search", fake_search)
@@ -35,7 +35,7 @@ async def test_modes_and_cost_limit(project, monkeypatch, mode, rerank):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failure", ["embedding", "reranker"])
 async def test_model_fallback_is_visible(project, monkeypatch, failure):
-    def fake_search(index, query, top_k, path, language, mode, rerank):
+    def fake_search(index, query, top_k, path, language, mode, rerank, progress=None):
         if failure == "embedding" and mode != "bm25":
             raise ModelUnavailable("embedding")
         if failure == "reranker" and rerank:

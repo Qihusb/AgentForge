@@ -56,6 +56,19 @@ class ChatRequest(BaseModel):
 async def health():
     return {"status": "ok"}
 
+
+@app.get("/api/retrieval/models")
+async def retrieval_models():
+    # Check configured directories only; this does not load models or prove inference works.
+    def available(name):
+        try:
+            semantic.model_path(name)
+            return True
+        except ModelUnavailable:
+            return False
+    return {"embedding_directory_available": available("RAG_EMBEDDING_MODEL"),
+            "reranker_directory_available": available("RAG_RERANKER_MODEL")}
+
 # 返回可用模型列表、显示名称及默认模型。
 @app.get("/api/models")
 async def models(request: Request):
@@ -283,6 +296,12 @@ class AgentHistoryMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str = Field(min_length=1, max_length=10000)
 
+class AgentOptions(BaseModel):
+    max_steps: int = Field(default=8, ge=1, le=20)
+    max_tool_calls: int = Field(default=15, ge=1, le=40)
+    temperature: float = Field(default=0.7, ge=0, le=2)
+    max_tokens: int = Field(default=2048, ge=1, le=8192)
+
 
 class ReadOnlyAgentRequest(BaseModel):
     project_id: str
@@ -290,6 +309,7 @@ class ReadOnlyAgentRequest(BaseModel):
     model: str | None = None
     retrieval: RetrievalPolicy | None = None
     history: list[AgentHistoryMessage] = Field(default_factory=list, max_length=20)
+    options: AgentOptions | None = None
 
 @app.post("/api/agent/read-only/runs")
 async def start_read_only_agent(body: ReadOnlyAgentRequest, request: Request):
@@ -299,6 +319,8 @@ async def start_read_only_agent(body: ReadOnlyAgentRequest, request: Request):
         history = [message.model_dump() for message in body.history]
         if sum(len(message["content"]) for message in history) > 24000:
             raise HTTPException(422, "历史上下文超过字符限制")
+        if body.options:
+            return await service.start(body.project_id, body.task, client, selected.model, body.retrieval, history, body.options.model_dump())
         if history:
             return await service.start(body.project_id, body.task, client, selected.model, body.retrieval, history)
         return await service.start(body.project_id, body.task, client, selected.model, body.retrieval)

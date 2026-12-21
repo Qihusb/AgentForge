@@ -14,7 +14,7 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ## Overview｜项目概览
 
-仓库可能超过模型上下文窗口。系统对受支持文件分块与索引，通过关键词或语义搜索定位候选片段；混合模式使用 RRF 融合并可选重排。只读 Agent 可选择列文件、读取文件、精确搜索和知识检索，在有限轮次内结合工具结果回答。
+仓库可能超过模型上下文窗口。系统对受支持文件分块与索引，通过关键词或语义搜索定位候选片段；混合模式使用 RRF 融合并可选重排。绑定项目的会话统一由只读 Agent 决定是否调用列文件、读取文件、精确搜索或知识检索；未绑定项目的会话继续使用流式模型对话。
 
 ## Demo｜运行效果
 
@@ -28,12 +28,12 @@ AgentForge 面向软件研发场景，提供项目索引、代码检索、模型
 
 ![知识问答中的模型复用和检索过程](docs/assets/screenshots/retrieval-cached.png)
 
-截图展示的是知识问答模式。[演示指南](docs/demo-guide.md)介绍本地运行方式。
+截图来自统一入口之前的知识问答界面。[演示指南](docs/demo-guide.md)介绍本地运行方式。
 
 ## Features｜核心能力
 
 - **仓库索引**：按 Python AST、文档标题和配置键分块；JavaScript、TypeScript、Vue、Java 与 C/C++ 采用按行分块。保存路径与行号，通过文件哈希和模型指纹复用结果。
-- **检索**：BM25、Dense 和 Hybrid；按排名融合、去重及可选 Reranker。向量不可用时需手动选择 BM25 并关闭重排。
+- **检索**：Auto、BM25、Dense 和 Hybrid；按排名融合、去重及可选 Reranker。Auto 基于查询形态和索引状态选择算法，手动模式优先；Agent 支持显式降级。
 - **只读 Agent**：工具 Schema、参数校验、超时、重复调用和模型轮次限制；知识工具复用检索模块，支持用户选择检索方式和可选重排，模型只能在用户的 Top-K 上限内请求。模型不可用时标明实际模式和降级原因。
 - **工程基础**：OpenAI Chat Completions 兼容模型配置、流式对话、SQLite 会话与索引持久化、模型调用日志。
 
@@ -80,6 +80,7 @@ flowchart TD
 | Agent Runtime / Tool Registry | 循环、注册、校验与限制 | [runtime.py](backend/core/agent/runtime.py) |
 | Read Tools | 文件和知识只读工具 | [read_tools.py](backend/core/agent/read_tools.py) |
 | Retrieval | 分块、索引、检索融合 | [index.py](backend/core/rag/index.py) |
+| Tool Runtime | 工具注册、参数校验与执行 | [tool_runtime.py](backend/core/agent/tool_runtime.py) |
 | Semantic | Embedding 和重排模型 | [semantic.py](backend/core/rag/semantic.py) |
 | Projects | 项目管理与索引持久化 | [projects.py](backend/core/rag/projects.py) |
 | Conversations | 会话存储 | [conversations.py](backend/core/rag/conversations.py) |
@@ -133,11 +134,13 @@ cd frontend && npm run build
 
 结果仅适用于本项目小型内部数据集；实验中本地依赖安装与部分重排测量重叠，延迟应在空闲机器上复测。Embedding 和 Reranker 在本机经过真实模型推理；Agent 与检索工具连接经 Mock 测试，尚无真实 LLM 端到端任务成功率。[实验环境、复现命令和案例分析](benchmarks/retrieval/README.md) · [测试说明](docs/evaluation.md) · [Troubleshooting](docs/runtime-diagnostics.md)
 
+合成项目的 10 条真实模型任务记录见 [Agent 评测](benchmarks/agent/README.md)，工具执行状态与答案正确性需分别判断。
+
 ![四组检索质量对比](benchmarks/retrieval/figures/retrieval-quality.svg)
 
 ## Limitations｜当前限制
 
-单机 SQLite 与 JSON 索引不适合高并发或大型仓库；新增语言当前采用按行分块。Agent 会携带有限的会话历史，但没有完整 Token 预算和上下文压缩。截图展示知识问答，真实 Agent 工具调用仍待验证。工具调用约束不构成沙箱；会话持久化不构成长期记忆；多轮工具调用不等于任务规划。模型调用日志不是完整 Agent Trace。
+单机 SQLite 与 JSON 索引不适合高并发或大型仓库；新增语言当前采用按行分块。Agent 会携带有限的会话历史，但没有完整 Token 预算和上下文压缩；项目会话的模型回答目前非流式。截图展示旧版知识问答，真实 Agent 仅在合成项目做过小规模测试。工具调用约束不构成沙箱；文件名过滤和简单脱敏不能识别所有凭据。
 
 ## Roadmap｜后续规划
 

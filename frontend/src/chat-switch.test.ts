@@ -30,21 +30,20 @@ describe('会话切换', () => {
       expect(wrapper.text()).toContain('项目回答')
       expect(wrapper.text()).toContain('测试项目')
       expect(wrapper.find('.composer-context-project').text()).toBe('测试项目')
-      expect(wrapper.find('.composer-context-mode').text()).toBe('知识问答')
+      expect(wrapper.find('select[aria-label="会话模式"]').exists()).toBe(false)
     }
     wrapper.unmount()
   })
 
-  it('在输入框中选择项目和会话模式，并可取消项目', async () => {
+  it('在统一输入框中选择项目、调整检索设置，并可取消项目', async () => {
     const wrapper = mount(App, { attachTo: document.body })
     await flushPromises()
     await wrapper.get('.new-chat').trigger('click')
     await wrapper.get('.add-trigger').trigger('click')
     await wrapper.get('.add-project-list button').trigger('click')
     expect(wrapper.get('.composer-context-project').text()).toBe('测试项目')
-    const mode = wrapper.get('select[aria-label="会话模式"]')
-    await mode.setValue('agent')
-    expect((mode.element as HTMLSelectElement).value).toBe('agent')
+    expect(wrapper.find('select[aria-label="会话模式"]').exists()).toBe(false)
+    expect(wrapper.find('.search-settings select option[value="auto"]').exists()).toBe(true)
     expect(wrapper.find('.search-settings').exists()).toBe(true)
     await wrapper.get('button[aria-label="取消当前项目"]').trigger('click')
     expect(wrapper.find('.composer-context').exists()).toBe(false)

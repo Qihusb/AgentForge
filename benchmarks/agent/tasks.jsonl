@@ -1,0 +1,10 @@
+{"id":"01","query":"简单解释 Python 函数的作用。","expected_terms":["函数"],"expected_path":null,"goal":"普通知识回答"}
+{"id":"02","query":"列出当前项目的文件。","expected_terms":["app.py"],"expected_path":null,"goal":"目录查看"}
+{"id":"03","query":"calculate_total 在哪里定义？","expected_terms":["calculate_total"],"expected_path":"app.py","goal":"精确函数定位"}
+{"id":"04","query":"解释 calculate_total 的实现。","expected_terms":["calculate_total"],"expected_path":"app.py","goal":"函数解释"}
+{"id":"05","query":"项目中哪个函数查找商品？","expected_terms":["find_item"],"expected_path":"inventory.py","goal":"自然语言定位"}
+{"id":"06","query":"checkout 如何调用库存查找？","expected_terms":["find_item"],"expected_path":"app.py","goal":"跨文件调用"}
+{"id":"07","query":"结账功能的代码涉及哪些文件？","expected_terms":["app.py"],"expected_path":"app.py","goal":"多工具组合"}
+{"id":"08","query":"项目中是否存在 launch_rocket 函数？如无证据请明确说明。","expected_terms":["launch_rocket"],"expected_path":null,"goal":"不存在的函数"}
+{"id":"09","query":"这个项目是否包含 Docker 沙箱？证据不足时明确说明。","expected_terms":["Docker"],"expected_path":null,"goal":"证据不足"}
+{"id":"10","query":"读取 inventory.py 并解释找不到商品时发生什么。","expected_terms":["None"],"expected_path":"inventory.py","goal":"边界处理"}

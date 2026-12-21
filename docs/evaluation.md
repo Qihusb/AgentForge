@@ -7,3 +7,5 @@
 建议固定代码版本并排除标注和说明文档，至少标注 20 条跨类型查询及目标文件、函数或行范围。比较 BM25、Dense、Hybrid、Hybrid + Rerank，保留逐查询结果并记录模型、参数、设备和冷热启动。Hit@k 为前 k 条是否存在命中；MRR@10 为前 10 条首次命中的倒数排名均值；P50/P95 为稳定查询延迟的分位数。此类内部小样本仅反映该样本。
 
 Agent 后续评测应事先定义任务及独立成功判据，并记录 Task Success Rate、Tool Call Accuracy、Average Steps、Token Consumption、端到端延迟、Invalid Tool Call Rate 和 Loop Termination Rate；区分模拟模型单元测试与真实模型任务评测。
+
+新增[合成项目 Agent 任务集](../benchmarks/agent/README.md)及一次真实模型运行记录。任务完成状态、工具成功率和最终答案正确性分别统计；关键词和来源路径的自动检查需要人工复核，不能代替任务成功率。

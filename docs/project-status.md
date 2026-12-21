@@ -15,4 +15,4 @@
 | Harness：部分实现 | [service](../backend/core/agent/service.py)、[runtime](../backend/core/agent/runtime.py) | 状态、事件和限制存在；无完整 Trace 或沙箱 | 如实介绍限制 |
 | Sandbox：规划中 | 无隔离执行入口 | 工具限制不是隔离 | 不作为已完成亮点 |
 | Evaluation：部分实现 | [检索评测](../benchmarks/retrieval/README.md) | 内部 20 条查询的四组对照；无真实 Agent 任务评测 | 如实说明小样本限制 |
-| Frontend：部分实现 | [App.vue](../frontend/src/App.vue) 与组件 → API | 本地前端构建；真实模型演示待验证 | 项目和会话交互 |
+| Frontend：部分实现 | [App.vue](../frontend/src/App.vue) 与组件 → API | 已统一项目会话入口；工具事件和参考资料随助手消息保存；真实浏览器验收待验证 | 项目和会话交互 |

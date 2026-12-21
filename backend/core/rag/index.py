@@ -18,6 +18,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from backend.core.rag import semantic
+from backend.core.rag.security import sensitive_path
 
 VERSION = 2
 CHUNK_CHAR_BUDGET = 1600
@@ -58,7 +59,7 @@ def chunks_for(path, content):
         try:
             # 抽象语法树的根节点
             tree = ast.parse(content)
-            
+
             # 递归遍历 Python 抽象语法树，遇到普通函数、异步函数、类节点时，拼接完整层级名称并记录起止行号存入分块列表，其他节点继续保持父级上下文向下递归
             def visit(node, parents):
                 for child in ast.iter_child_nodes(node):
@@ -154,6 +155,7 @@ def build_index(root, previous=None, progress=None):
                 text = raw.decode('utf-8-sig')
             except (OSError, UnicodeError): continue
             rel = path.relative_to(root).as_posix()
+            if sensitive_path(rel): continue
             digest = hashlib.sha256(raw).hexdigest()
             if rel in prior and prior[rel]['hash'] == digest:
                 files[rel] = prior[rel]
@@ -205,6 +207,7 @@ def search(index, query, top_k=5, path_filter='', language='', mode='hybrid', re
     if progress: progress('preparing', 0, 0, None)
     docs = []
     for path, info in index['files'].items():
+        if sensitive_path(path): continue
         if path_filter and not (path == path_filter or path.startswith(path_filter.rstrip('/') + '/')): continue
         for chunk in info['chunks']:
             if language and chunk['language'] != language: continue

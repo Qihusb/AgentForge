@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 from backend.core.rag.index import build_index, search, EXCLUDED
+from backend.core.rag.security import sensitive_path
 
 DATA = Path(__file__).resolve().parents[3] / 'data' / 'projects.sqlite3'
 _schema_lock = threading.Lock()
@@ -70,6 +71,7 @@ def list_project_files(project_id):
             item = Path(directory, name)
             if item.is_symlink() or not item.is_file(): continue
             rel = item.relative_to(root).as_posix()
+            if sensitive_path(rel): continue
             files.append({'path': rel, 'indexed': rel in indexed})
     return sorted(files, key=lambda item: item['path'].casefold())
 
@@ -77,7 +79,7 @@ def list_project_files(project_id):
 def resolve_preview_path(root_path, relative):
     root = Path(root_path).resolve(strict=True)
     path = Path(relative)
-    if not relative or path.is_absolute() or path.drive or any(part in ('.', '..') for part in path.parts):
+    if not relative or sensitive_path(relative) or path.is_absolute() or path.drive or any(part in ('.', '..') for part in path.parts):
         raise ValueError('文件路径无效')
     current = root
     for part in path.parts:
