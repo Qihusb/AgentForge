@@ -94,10 +94,11 @@ flowchart TD
 python -m venv .venv
 # 激活虚拟环境后
 python -m pip install -e ".[dev]"
-uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-另开终端：
+Windows 下先在 `frontend` 目录运行一次 `npm ci`，然后在项目根目录运行 `.\start.cmd`。脚本会分别打开前后端窗口，并自动激活后端虚拟环境。
+
+Linux/macOS 下激活虚拟环境并运行 `python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000`，另开终端运行：
 
 ```bash
 cd frontend

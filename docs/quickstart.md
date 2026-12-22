@@ -10,10 +10,11 @@ Windows PowerShell 激活虚拟环境：`.\.venv\Scripts\Activate.ps1`；Linux/m
 python -m venv .venv
 # 激活后
 python -m pip install -e ".[dev]"
-uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-另开终端运行 `cd frontend && npm ci && npm run dev`，打开 Vite 给出的地址。开发服务器将 /api 代理到 127.0.0.1:8000。数据库首次使用时自动创建于 `data/projects.sqlite3`；备份前停止后端。
+Windows 下先在 `frontend` 目录运行一次 `npm ci`，然后在项目根目录运行 `.\start.cmd`。脚本会分别打开前后端窗口，并自动激活后端虚拟环境。
+
+Linux/macOS 下激活虚拟环境后运行 `python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000`，另开终端运行 `cd frontend && npm ci && npm run dev`。打开 Vite 给出的地址。开发服务器将 /api 代理到 127.0.0.1:8000。数据库首次使用时自动创建于 `data/projects.sqlite3`；备份前停止后端。
 
 向量检索与重排：安装 `python -m pip install -e ".[rag]"`，按 `.env.example` 设置本地 Embedding 和 Reranker 目录并更新索引。设备可通过 `RAG_DEVICE` 和 `RAG_RERANKER_DEVICE` 选择；CUDA 需要对应的 PyTorch 和驱动。模型不存在或指纹变化时，改用 BM25 并关闭重排，或配置模型后重建索引。首次加载耗时可能较长。
 
