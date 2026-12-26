@@ -1,0 +1,14 @@
+[
+  {"id":"af01","repository":"AgentForge","query":"run_agent","path":"backend/core/agent/runtime.py","symbol":"run_agent"},
+  {"id":"af02","repository":"AgentForge","query":"select_retrieval_mode","path":"backend/core/agent/retrieval_policy.py","symbol":"select_retrieval_mode"},
+  {"id":"af03","repository":"AgentForge","query":"bounded_result","path":"backend/core/agent/tool_runtime.py","symbol":"bounded_result"},
+  {"id":"af04","repository":"AgentForge","query":"read_only_registry","path":"backend/core/agent/read_tools.py","symbol":"read_only_registry"},
+  {"id":"click01","repository":"Click","query":"augment_usage_errors","path":"src/click/core.py","symbol":"augment_usage_errors"},
+  {"id":"click02","repository":"Click","query":"iter_params_for_processing","path":"src/click/core.py","symbol":"iter_params_for_processing"},
+  {"id":"click03","repository":"Click","query":"format_filename","path":"src/click/utils.py","symbol":"format_filename"},
+  {"id":"click04","repository":"Click","query":"get_app_dir","path":"src/click/utils.py","symbol":"get_app_dir"},
+  {"id":"requests01","repository":"Requests","query":"merge_setting","path":"src/requests/sessions.py","symbol":"merge_setting"},
+  {"id":"requests02","repository":"Requests","query":"merge_hooks","path":"src/requests/sessions.py","symbol":"merge_hooks"},
+  {"id":"requests03","repository":"Requests","query":"_urllib3_request_context","path":"src/requests/adapters.py","symbol":"_urllib3_request_context"},
+  {"id":"requests04","repository":"Requests","query":"PreparedRequest","path":"src/requests/models.py","symbol":"PreparedRequest"}
+]
