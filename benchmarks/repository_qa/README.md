@@ -15,3 +15,9 @@ python -m pytest -q public_tests/test_repository_qa_citations.py
 `python benchmarks/repository_qa/pilot_bm25.py` 读取固定提交的 Python 源码，构建临时索引并对 `pilot.json` 的 12 个符号定位问题运行 BM25。标签用 AST 确认符号所在文件和行范围；这是用于验证流程的简单诊断集，不包含已审核的问答标准答案，也不是独立测试集。查询与目标符号同名，不能用于估计自然语言检索质量。
 
 一次运行的逐题记录见 `pilot-bm25-results.json`：12 条中 Hit@1 为 11/12、Hit@10 为 12/12。每题仅计时一次且未统一预热，因此耗时不作为性能结论。命中规则是文件相同且片段与符号范围相交；大型类或长函数可能使此规则高估证据质量。Dense、Hybrid、重排、Auto 及三组端到端对照均尚未在此试运行中执行。
+
+## 真实模型试运行
+
+`python benchmarks/repository_qa/pilot_agent.py --real` 使用配置的模型，对每个仓库前两条符号定位查询分别运行直接回答、BM25 固定检索回答和 BM25 Agent。每种方法每题一次；Agent 最多四轮、八次工具调用。脚本在忽略目录创建仅包含固定版本 Python 源码的隔离语料，原始回答及轨迹只存本地 `data/repository-benchmark/pilot-agent-results.jsonl`，中断后依据任务和方法继续；避免提交其中可能包含的第三方代码片段。调用真实模型可能产生费用。
+
+`python benchmarks/repository_qa/summarize_pilot.py` 仅发布脱敏统计，不包含原始回答。一次使用 deepseek-flash 的试运行中，三组各 6 条：直接回答、固定检索均返回 6 次 completed，但分别出现 1、3 条空回答；Agent 返回 5 次 completed，另一次因模型输出截断失败。运行状态不能视为答案正确。脚本提取可识别的 `路径.py:行号` 格式并检查固定版本的文件及行号；它不能识别所有引用格式，无法验证论断支撑性，未识别引用不应被视为不存在引用。正确率、引用精度、证据覆盖率和合理拒答率尚未评定，六条单次运行也不能支持方法优劣结论。

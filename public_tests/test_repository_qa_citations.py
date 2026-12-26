@@ -1,6 +1,6 @@
 import subprocess
 
-from benchmarks.repository_qa.citations import citation_rates, validate_citation
+from benchmarks.repository_qa.citations import citation_rates, validate_citation, extract_explicit_citations
 
 
 def test_citations_validate_against_commit(tmp_path):
@@ -20,3 +20,9 @@ def test_citations_validate_against_commit(tmp_path):
 def test_empty_citations_have_no_accuracy():
     assert citation_rates([])['file_validity_rate'] is None
     assert citation_rates([{'file_valid': True, 'line_valid': False}])['line_validity_rate'] == 0
+
+
+def test_extract_explicit_citations_does_not_infer_sources():
+    assert extract_explicit_citations('no reference') == []
+    assert extract_explicit_citations('See `pkg/example.py:3-5`') == [
+        {'path': 'pkg/example.py', 'start': 3, 'end': 5}]

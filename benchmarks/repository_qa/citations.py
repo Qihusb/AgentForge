@@ -1,5 +1,6 @@
 """Validate explicit citations against a fixed Git commit, without checking out files."""
 import ast
+import re
 import subprocess
 from pathlib import Path, PurePosixPath
 
@@ -43,3 +44,10 @@ def citation_rates(results: list[dict]) -> dict:
     return {"citation_count": total, "file_valid_count": files, "line_valid_count": valid_lines,
             "file_validity_rate": files / total if total else None,
             "line_validity_rate": valid_lines / total if total else None}
+
+
+def extract_explicit_citations(answer: str) -> list[dict]:
+    """Extract only explicit Python path:line references, without inferring sources."""
+    pattern = r'(?<![\w./-])([\w./-]+\.py):(\d+)(?:\s*[-–]\s*(\d+))?'
+    return [{'path': m.group(1), 'start': int(m.group(2)), 'end': int(m.group(3) or m.group(2))}
+            for m in re.finditer(pattern, answer)]
