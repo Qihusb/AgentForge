@@ -65,6 +65,9 @@ class ToolRegistry:
         tool = self.tools.get(name)
         if tool is None:
             return {"status": "error", "code": "unknown_tool", "message": "工具不存在"}
+        # Registration is not an authorization boundary: validate again at execution.
+        if tool.permission_level != "READ_ONLY":
+            return {"status": "error", "code": "permission_denied", "message": "当前任务仅允许只读工具"}
         try:
             args = tool.parameters.model_validate_json(arguments)
         except (ValidationError, ValueError):

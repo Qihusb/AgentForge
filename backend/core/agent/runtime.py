@@ -5,6 +5,7 @@ import time
 from typing import Any
 
 from backend.core.agent.tool_runtime import Tool, ToolRegistry, bounded_result
+from backend.core.agent.context import trim_context
 from backend.core.rag.security import redact_secrets
 
 
@@ -17,10 +18,15 @@ async def run_agent(client, model: str, task: str, registry: ToolRegistry, *, ma
     total_calls = 0
     output_used = 0
     sources = []
+    recent_calls = []
     for step in range(max_steps):
         request_id = f"{run_id}-{step}"
         if on_event and emit_model_events:
             await on_event({"type": "model.started", "step": step + 1, "request_id": request_id, "status": "running"})
+        bounded_messages = trim_context(messages)
+        if bounded_messages is None:
+            return {"status": "limit_reached", "reason": "上下文长度达到上限", "error_code": "CONTEXT_LIMIT", "messages": messages}
+        messages = bounded_messages
         response = await client.chat_with_tools(messages, model, registry.schemas(), model_options or {}, request_id)
         message = response["message"]
         messages.append(message)
@@ -67,6 +73,11 @@ async def run_agent(client, model: str, task: str, registry: ToolRegistry, *, ma
                 return {"status": "limit_reached", "reason": "工具输出总量达到上限", "messages": messages}
             output_used += len(content)
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": content})
+            recent_calls.append((key, content))
+            recent_calls = recent_calls[-6:]
+            alternating = (len(recent_calls) == 6 and recent_calls[0][0] != recent_calls[1][0]
+                           and recent_calls[0::2] == [recent_calls[0]] * 3
+                           and recent_calls[1::2] == [recent_calls[1]] * 3)
             data = result.get("data") if isinstance(result.get("data"), dict) else {}
             candidates = []
             if fn["name"] == "retrieve_knowledge":
@@ -97,4 +108,6 @@ async def run_agent(client, model: str, task: str, registry: ToolRegistry, *, ma
                                 "retrieval_latency_ms": data.get("retrieval_latency_ms"), "rerank_latency_ms": data.get("rerank_latency_ms"),
                                 "top_k": data.get("top_k"), "fallback_reason": data.get("fallback_reason"),
                                 "result_count": len(data["sources"]) if isinstance(data.get("sources"), list) else len(data["matches"]) if isinstance(data.get("matches"), list) else len(data["files"]) if isinstance(data.get("files"), list) else None})
+            if alternating:
+                return {"status": "limit_reached", "reason": "重复交替工具调用且结果无变化", "messages": messages}
     return {"status": "limit_reached", "reason": "模型轮数达到上限", "messages": messages}
