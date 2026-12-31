@@ -4,7 +4,7 @@ from uuid import uuid4
 from backend.core.agent.runtime import run_agent
 from backend.core.agent.read_tools import read_only_registry
 from backend.core.agent.prompts import READ_ONLY_AGENT_PROMPT
-from backend.core.llm.client import LLMError
+from backend.core.llm.client import LLMError, LLMTruncatedError
 from backend.core.rag.projects import connect
 import json
 import logging
@@ -62,6 +62,9 @@ async def start(project_id, task, client, model, retrieval=None, history=None, o
         except asyncio.CancelledError:
             state['status'] = 'cancelled'
             raise
+        except LLMTruncatedError as exc:
+            logger.warning('Agent model response truncated: %s', run_id)
+            state.update(status='failed', reason=str(exc), error_code='MODEL_TRUNCATED')
         except LLMError as exc:
             logger.warning('Agent model request failed: %s', run_id)
             state.update(status='failed', reason=str(exc), error_code='MODEL_ERROR')

@@ -95,8 +95,10 @@ class LLMClient:
                 response = await self._send(messages, model, options, False)
                 data = response.json()
                 choice = self._first_choice(data)
+                if choice.get("finish_reason") == "length":
+                    raise LLMTruncatedError("模型回答因输出 Token 限制而截断")
                 content = choice.get("message", {}).get("content")
-                if not isinstance(content, str):
+                if not isinstance(content, str) or not content.strip():
                     raise ValueError("模型响应缺少有效的 message.content")
                 usage = data.get("usage") or {}
                 status = "success"
@@ -131,7 +133,7 @@ class LLMClient:
                 content, calls = message.get("content"), message.get("tool_calls") or []
                 if content is not None and not isinstance(content, str):
                     raise ValueError("模型输出文本格式无效")
-                if not isinstance(calls, list) or (not calls and not content):
+                if not isinstance(calls, list) or (not calls and (not content or not content.strip())):
                     raise ValueError("模型未返回文本或工具调用")
                 for call in calls:
                     if not isinstance(call, dict) or call.get("type") != "function" or not isinstance(call.get("id"), str) or not call["id"]:
